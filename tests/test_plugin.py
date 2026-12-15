@@ -514,3 +514,82 @@ def test_adding_this_computers_key_sends_the_public_half(env, tmp_path):
     assert call[3] == ED
     assert "PRIVATE" not in repr(FakeClient.calls)
     assert ctx.notes[0].startswith("Added id_ed25519.pub to your EasyEnv profile")
+
+
+# --- the rail view and the connection list -------------------------------------
+
+def test_a_host_with_rail_views_gets_a_view_not_a_page(env, monkeypatch):
+    registered = {}
+
+    class RailCtx(Ctx):
+        def register_view(self, *a, **k):
+            registered["view"] = a
+
+    ctx = RailCtx()
+    p = plugin_mod.Plugin()
+    p.activate(ctx)
+    assert registered["view"][:3] == ("workspaces", "EasyEnv", "network-server-symbolic")
+    assert not hasattr(ctx, "page_args")
+
+
+def test_an_older_host_gets_the_page(env):
+    _p, ctx = env
+    assert ctx.page_args[:2] == ("workspaces", "EasyEnv Workspaces")
+
+
+def test_a_refresh_lists_running_machines_and_groups_them(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.workspaces_answer = [running()]
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    grouped = []
+    ctx.add_connection_to_group = lambda n, g: grouped.append((n, g)) or True
+    p.refresh()
+    assert list(ctx.saved) == ["dev"]
+    assert ctx.saved["dev"]["hostname"] == "Box1.box.easyenv.io"
+    assert grouped == [("dev", "g")]
+    assert p.page.state is not None and "added" not in p.page.state
+
+
+def test_only_opened_machines_are_not_added_by_a_refresh(env):
+    p, ctx = env
+    sign_in_file()
+    ctx.settings.set("machines_in_connections", "opened")
+    FakeClient.workspaces_answer = [running()]
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.refresh()
+    assert ctx.saved == {}
+
+
+def test_choosing_the_setting_saves_it_and_refreshes(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.workspaces_answer = [running()]
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    ctx.settings.set("machines_in_connections", "opened")
+    p.set_connections_mode("running")
+    assert ctx.settings["machines_in_connections"] == "running"
+    assert list(ctx.saved) == ["dev"]
+    p.set_connections_mode("bogus")
+    assert ctx.settings["machines_in_connections"] == "running"
+
+
+def test_the_list_follows_the_workspaces_with_the_page_closed(env):
+    p, ctx = env
+    sign_in_file()
+    p.page = None
+    FakeClient.workspaces_answer = [running()]
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    assert p._background_tick() is True
+    assert list(ctx.saved) == ["dev"]
+
+
+def test_a_failed_refresh_removes_nothing(env):
+    p, ctx = env
+    sign_in_file()
+    p.page = None
+    deleted = []
+    ctx.delete_connection = deleted.append
+    FakeClient.fail = {"workspaces": ApiError("down")}
+    p.refresh()
+    assert deleted == []

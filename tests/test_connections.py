@@ -129,3 +129,116 @@ def test_ssh_reads_the_written_host_block(tmp_path):
     proxy = next(l for l in out.splitlines() if l.startswith("proxycommand "))
     assert proxy.endswith("-W %h:%p easyenv@ssh.easyenv.io")
     assert "hostname abc123.box.easyenv.io" in out.lower()
+
+
+# --- the connection list follows the workspaces ------------------------------
+
+class Saved:
+    """A ConnectionInfo as ctx.list_connections gives it."""
+
+    def __init__(self, nickname, host):
+        self.nickname, self.host = nickname, host
+
+
+def ws(title, state, *machines):
+    return {"title": title, "state": state, "machines": list(machines)}
+
+
+def mstate(uuid, title, state="running"):
+    m = machine(uuid, title)
+    m["state"] = state
+    return m
+
+
+def test_the_state_names_are_the_models():
+    model = load("model")
+    assert (conn.RUNNING, conn.STARTING) == (model.RUNNING, model.STARTING)
+
+
+def test_every_running_machine_is_added_and_ended_ones_removed():
+    views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db")),
+             ws("old", "ended", mstate("c", "node", "ended"))]
+    existing = [Saved("old", conn.host("c")), Saved("mine", "example.com")]
+    add, delete = conn.plan_sync(views, existing, conn.ALL_RUNNING)
+    assert [n for n, _d in add] == ["lab-web", "lab-db"]
+    assert add[0][1]["hostname"] == "a.box.easyenv.io"
+    assert delete == ["old"]                # never "mine": not an EasyEnv host
+
+
+def test_only_opened_machines_are_kept_and_none_added():
+    views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db"))]
+    existing = [Saved("lab-web", conn.host("a"))]
+    add, delete = conn.plan_sync(views, existing, conn.OPENED)
+    assert add == [] and delete == []
+
+
+def test_a_starting_workspace_keeps_its_machines_and_adds_none_yet():
+    views = [ws("lab", "starting", mstate("a", "web", "starting"))]
+    existing = [Saved("lab", conn.host("a"))]
+    assert conn.plan_sync(views, existing, conn.ALL_RUNNING) == ([], [])
+    views = [ws("new", "running", mstate("b", "node", "starting"))]
+    assert conn.plan_sync(views, [], conn.ALL_RUNNING) == ([], [])
+
+
+def test_a_machine_already_listed_or_a_nickname_taken_is_not_added():
+    views = [ws("dev", "running", mstate("a", "node")),
+             ws("web", "running", mstate("b", "node"))]
+    existing = [Saved("renamed", conn.host("a")),      # listed under another name
+                Saved("web", "web.example.com")]       # someone else's nickname
+    assert conn.plan_sync(views, existing, conn.ALL_RUNNING) == ([], [])
+
+
+def test_a_workspace_gone_from_the_account_takes_its_machines_away():
+    existing = [Saved("dev", conn.host("a"))]
+    assert conn.plan_sync([], existing, conn.ALL_RUNNING) == ([], ["dev"])
+
+
+class SyncCtx(Ctx):
+    def __init__(self, existing=(), can_delete=True):
+        super().__init__()
+        self.listed = list(existing)
+        self.deleted = []
+        if can_delete:
+            self.delete_connection = lambda n: self.deleted.append(n) or True
+
+    def list_connections(self):
+        return self.listed
+
+
+def test_sync_deletes_and_adds_and_says_what_it_added():
+    ctx = SyncCtx([Saved("old", conn.host("c"))])
+    added = conn.sync(ctx, [ws("lab", "running", mstate("a", "web"))], conn.ALL_RUNNING)
+    assert added == ["lab"] and ctx.deleted == ["old"]
+    assert ctx.calls == [("add", "lab")]
+
+
+def test_an_sshpilot_that_cannot_delete_still_gets_the_new_machines():
+    ctx = SyncCtx([Saved("old", conn.host("c"))], can_delete=False)
+    added = conn.sync(ctx, [ws("lab", "running", mstate("a", "web"))], conn.ALL_RUNNING)
+    assert added == ["lab"]
+
+
+def test_one_failed_save_does_not_stop_the_rest():
+    class Failing(SyncCtx):
+        def add_connection(self, data):
+            if data["nickname"] == "lab-web":
+                raise RuntimeError("no")
+            super().add_connection(data)
+
+        def update_connection(self, nickname, data):
+            return False
+
+    ctx = Failing()
+    views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db"))]
+    assert conn.sync(ctx, views, conn.ALL_RUNNING) == ["lab-db"]
+
+
+def test_a_single_machine_opened_goes_in_the_easyenv_group_too():
+    class Named(Ctx):
+        def create_group(self, name):
+            self.group_name = name
+            return "g1"
+
+    ctx = Named()
+    conn.save_workspace(ctx, {"title": "dev", "machines": [machine("a", "node")]})
+    assert ctx.group_name == "EasyEnv" and ctx.groups == [("dev", "g1")]
