@@ -165,11 +165,16 @@ def test_every_running_machine_is_added_and_ended_ones_removed():
     assert delete == ["old"]                # never "mine": not an EasyEnv host
 
 
-def test_only_opened_machines_are_kept_and_none_added():
+def test_with_none_listed_every_easyenv_connection_goes():
     views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db"))]
-    existing = [Saved("lab-web", conn.host("a"))]
-    add, delete = conn.plan_sync(views, existing, conn.OPENED)
-    assert add == [] and delete == []
+    existing = [Saved("lab-web", conn.host("a")), Saved("mine", "example.com")]
+    assert conn.plan_sync(views, existing, conn.NONE) == ([], ["lab-web"])
+
+
+def test_an_sshpilot_without_unsaved_connections_keeps_the_opened_ones():
+    views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db"))]
+    existing = [Saved("lab-web", conn.host("a")), Saved("gone", conn.host("z"))]
+    assert conn.plan_sync(views, existing, conn.NONE, unsaved=False) == ([], ["gone"])
 
 
 def test_a_starting_workspace_keeps_its_machines_and_adds_none_yet():

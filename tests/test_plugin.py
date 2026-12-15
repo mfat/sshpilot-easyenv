@@ -551,10 +551,10 @@ def test_a_refresh_lists_running_machines_and_groups_them(env):
     assert p.page.state is not None and "added" not in p.page.state
 
 
-def test_only_opened_machines_are_not_added_by_a_refresh(env):
+def test_with_none_listed_a_refresh_adds_nothing(env):
     p, ctx = env
     sign_in_file()
-    ctx.settings.set("machines_in_connections", "opened")
+    ctx.settings.set("machines_in_connections", "none")
     FakeClient.workspaces_answer = [running()]
     FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
     p.refresh()
@@ -566,7 +566,7 @@ def test_choosing_the_setting_saves_it_and_refreshes(env):
     sign_in_file()
     FakeClient.workspaces_answer = [running()]
     FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
-    ctx.settings.set("machines_in_connections", "opened")
+    ctx.settings.set("machines_in_connections", "none")
     p.set_connections_mode("running")
     assert ctx.settings["machines_in_connections"] == "running"
     assert list(ctx.saved) == ["dev"]
@@ -593,3 +593,28 @@ def test_a_failed_refresh_removes_nothing(env):
     FakeClient.fail = {"workspaces": ApiError("down")}
     p.refresh()
     assert deleted == []
+
+
+def test_with_none_listed_ssh_opens_the_machine_unsaved(env):
+    p, ctx = env
+    sign_in_file()
+    ctx.settings.set("machines_in_connections", "none")
+    unsaved = []
+    ctx.open_unsaved_connection = lambda data: unsaved.append(data) or True
+    view = plugin_mod.model.workspace_view(running())
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.ssh(view, view["machines"][0])
+    assert ctx.saved == {} and ctx.opened == []
+    (data,) = unsaved
+    assert data["nickname"] == "dev" and data["hostname"] == "Box1.box.easyenv.io"
+    assert "ProxyCommand" in data["extra_ssh_config"]
+
+
+def test_with_none_listed_an_older_sshpilot_saves_the_machine(env):
+    p, ctx = env
+    sign_in_file()
+    ctx.settings.set("machines_in_connections", "none")
+    view = plugin_mod.model.workspace_view(running())
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.ssh(view, view["machines"][0])
+    assert list(ctx.saved) == ["dev"] and ctx.opened == ["dev"]
