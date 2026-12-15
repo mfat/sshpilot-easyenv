@@ -22,6 +22,7 @@ files=(
   dialogs.py
   cli_config.py
   logos.py
+  icons/easyenv-color.svg
   README.md
   LICENSE
 )
@@ -39,7 +40,7 @@ trap 'rm -rf "$stage"' EXIT
 for f in "${files[@]}"; do
   case "$f" in
     README.md|LICENSE) cp "$f" "$stage/" ;;
-    *) cp "$src/$f" "$stage/" ;;
+    *) mkdir -p "$stage/$(dirname "$f")" && cp "$src/$f" "$stage/$f" ;;
   esac
 done
 # Fixed timestamps, so the same source gives the same checksum.

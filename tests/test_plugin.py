@@ -618,3 +618,15 @@ def test_with_none_listed_an_older_sshpilot_saves_the_machine(env):
     FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
     p.ssh(view, view["machines"][0])
     assert list(ctx.saved) == ["dev"] and ctx.opened == ["dev"]
+
+
+def test_the_rail_uses_easyenvs_mark_only_where_sshpilot_bundles_it(monkeypatch):
+    from gi.repository import Gio
+
+    def missing(path, flags):
+        raise RuntimeError("not bundled")
+
+    monkeypatch.setattr(Gio, "resources_get_info", missing)
+    assert plugin_mod.rail_icon() == "network-server-symbolic"
+    monkeypatch.setattr(Gio, "resources_get_info", lambda path, flags: (True, 1, 0))
+    assert plugin_mod.rail_icon() == "easyenv-symbolic"

@@ -32,3 +32,9 @@ def test_the_package_script_ships_the_same_modules():
     for name in ("__init__.py", "easyenv_api.py", "model.py", "connections.py",
                  "page.py", "dialogs.py", "cli_config.py", "logos.py", "plugin.json"):
         assert name in script, name
+
+
+def test_the_colour_icon_is_shipped():
+    assert os.path.isfile(os.path.join(ROOT, "icons", "easyenv-color.svg"))
+    with open(os.path.join(REPO, "scripts", "package.sh"), encoding="utf-8") as fh:
+        assert "icons/easyenv-color.svg" in fh.read()
