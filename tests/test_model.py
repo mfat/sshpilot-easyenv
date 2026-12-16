@@ -505,7 +505,7 @@ def test_add_machine_needs_an_hour_left_on_a_running_workspace():
     short = model.workspace_view(ws("b", "active", remaining_time=50 * 60 * 1000), NOW, NOW)
     waiting = model.workspace_view(ws("c", "not_started"), NOW, NOW)
     assert model.can_add_machine(long, NOW) == (True, "")
-    assert model.can_add_machine(short, NOW) == (False, "Needs at least an hour left in the workspace")
+    assert model.can_add_machine(short, NOW) == (False, "Needs at least an hour left in the lab")
     assert model.can_add_machine(waiting, NOW) == (True, "")
 
 
@@ -513,7 +513,7 @@ def test_add_machine_is_not_offered_for_an_ended_workspace_and_waits_while_start
     assert model.can_add_machine(model.workspace_view(ws("e", "stopped"), NOW, NOW), NOW) is None
     assert model.can_add_machine(model.workspace_view(ws("f", "failed"), NOW, NOW), NOW) is None
     starting = model.workspace_view(ws("s", "in_progress"), NOW, NOW)
-    assert model.can_add_machine(starting, NOW) == (False, "Wait until the workspace is running")
+    assert model.can_add_machine(starting, NOW) == (False, "Wait until the lab is running")
 
 
 def test_add_machine_stops_at_the_plans_limit():
