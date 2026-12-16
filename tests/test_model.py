@@ -471,3 +471,10 @@ def test_a_saved_stop_after_choice_is_found_or_falls_back_to_the_first():
     assert model.duration_index("4 hours") == 2
     assert model.duration_index("a fortnight") == 0
     assert model.duration_index(None) == 0
+
+
+def test_a_size_comes_as_parts_for_the_chips_and_as_one_line():
+    size = {"cpu": 2, "ram_mb": 4096, "storage_gb": 20}
+    assert model.size_parts(size) == ["2 vCPU", "4 GB RAM", "20 GB disk"]
+    assert model.size_text(size) == "2 vCPU  ·  4 GB RAM  ·  20 GB disk"
+    assert model.size_parts(None) == [] and model.size_text({"cpu": 0}) == ""

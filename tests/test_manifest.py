@@ -38,3 +38,11 @@ def test_the_colour_icon_is_shipped():
     assert os.path.isfile(os.path.join(ROOT, "icons", "easyenv-color.svg"))
     with open(os.path.join(REPO, "scripts", "package.sh"), encoding="utf-8") as fh:
         assert "icons/easyenv-color.svg" in fh.read()
+
+
+def test_the_details_icons_are_shipped():
+    with open(os.path.join(REPO, "scripts", "package.sh"), encoding="utf-8") as fh:
+        script = fh.read()
+    for name in ("ee-workspace-symbolic.svg", "ee-machine-symbolic.svg"):
+        assert os.path.isfile(os.path.join(ROOT, "icons", name)), name
+        assert f"icons/{name}" in script, name

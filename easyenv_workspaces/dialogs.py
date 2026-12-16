@@ -818,12 +818,38 @@ class _WidePage:
         self._box.remove(group)
 
 
-class DetailsPane:
-    """What a workspace is made of: each machine's recipe, size and stacks.
+def _eyebrow(icon, text):
+    """The small capital label that says which level a block is: WORKSPACE
+    or MACHINES."""
+    box = Gtk.Box(spacing=6)
+    box.add_css_class("dim-label")
+    image = Gtk.Image.new_from_icon_name(icon)
+    image.set_pixel_size(14)
+    box.append(image)
+    label = Gtk.Label(label=text.upper(), xalign=0)
+    label.add_css_class("ee-eyebrow")
+    box.append(label)
+    return box
 
-    ``widget`` goes in a dialog (the page) or in the content area beside the
-    sidebar's list (the rail view), which also shows the workspace's state,
-    its time left and its actions on top. ``on_ssh`` runs before a machine is
+
+def _chip(text, css):
+    label = Gtk.Label(label=text)
+    label.add_css_class(css)
+    label.set_valign(Gtk.Align.CENTER)
+    return label
+
+
+class DetailsPane:
+    """A workspace and the machines in it, one inside the other.
+
+    The workspace is a card (WORKSPACE): its name, status, time left, Stop.
+    Inside it, a shaded MACHINES area holds one tile per machine: its recipe,
+    address and size, SSH, and below them its ssh command and stacks. With
+    several machines the first is open and the others fold to one line.
+
+    ``widget`` goes in a dialog (the page layout, ``header=False``: the
+    dialog's title names the workspace) or in the content area beside the
+    sidebar's list (the rail view). ``on_ssh`` runs before a machine is
     opened, e.g. to close the dialog."""
 
     def __init__(self, page, view, on_ssh=None, header=True):
@@ -832,68 +858,85 @@ class DetailsPane:
         self.on_ssh = on_ssh
         self.prefs = _WidePage()
         self.widget = self.prefs.widget
-
-        summary = Adw.PreferencesGroup()
         now = datetime.now(timezone.utc)
+
+        self.machines = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.machines.add_css_class("ee-machines")
+        _pad(self.machines, 14)
+        head = Gtk.Box(spacing=8)
+        head.append(_eyebrow("ee-machine-symbolic", "Machines"))
+        self.count = _chip("", "caption-heading")
+        self.count.add_css_class("dim-label")
+        head.append(self.count)
+        spacer = Gtk.Box()
+        spacer.set_hexpand(True)
+        head.append(spacer)
+        self.hint = Gtk.Label(label="Each machine is its own SSH connection")
+        self.hint.add_css_class("caption")
+        self.hint.add_css_class("dim-label")
+        self.hint.set_visible(False)
+        head.append(self.hint)
+        self.machines.append(head)
+        self.loading = Gtk.Box(spacing=8)
+        self.loading.append(_spinner())
+        self.loading.append(Gtk.Label(label="Loading machines"))
+        self.machines.append(self.loading)
+
         if header:
-            summary.add(self._header(view, now))
+            self.prefs.add(self._workspace(view, now))
         else:
+            summary = Gtk.Label(xalign=0, wrap=True)
+            summary.add_css_class("dim-label")
             parts = [view["label"], model.time_text(view, now), model.subtitle(view, now)]
-            summary.set_description("  ·  ".join(p for p in parts if p))
-        self.prefs.add(summary)
+            summary.set_label("  ·  ".join(p for p in parts if p))
+            self.prefs.add(summary)
+            self.prefs.add(self.machines)
 
-        self.loading = Adw.PreferencesGroup()
-        row = Adw.ActionRow(title="Loading machines")
-        row.add_suffix(_spinner())
-        self.loading.add(row)
-        self.prefs.add(self.loading)
-
-    def _header(self, view, now):
-        """Title; status, time left and when it stops, the actions; the bar
-        of time left; who made it and when."""
+    def _workspace(self, view, now):
+        """The WORKSPACE card: name and its actions; status, time left and
+        when it stops; the bar of time left; who made it and when; then the
+        machines inside."""
         page = self.page
-        # A card, as the machines below are.
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        card.add_css_class("card")
         top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        top.add_css_class("card")
-        for side in ("top", "bottom"):
-            getattr(top, f"set_margin_{side}")(0)
-        inner = top
-        top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        for side in ("top", "bottom", "start", "end"):
-            getattr(top, f"set_margin_{side}")(16)
-        inner.append(top)
+        _pad(top, 18)
+        card.append(top)
+
+        top.append(_eyebrow("ee-workspace-symbolic", "Workspace"))
+
+        line = Gtk.Box(spacing=8)
         title = Gtk.Label(label=view["title"], xalign=0)
         title.add_css_class("title-2")
         title.set_ellipsize(Pango.EllipsizeMode.END)
         title.set_selectable(True)
-        top.append(title)
-
-        line = Gtk.Box(spacing=8)
-        badge = Gtk.Box(spacing=6)
-        badge.add_css_class("ee-badge")
-        badge.add_css_class(view["style"])
-        badge.set_valign(Gtk.Align.CENTER)
-        badge.append(Gtk.Label(label=view["label"]))
-        line.append(badge)
-        when = Gtk.Label(label=model.time_text(view, now), xalign=0)
-        when.set_valign(Gtk.Align.CENTER)
-        line.append(when)
-        page._timers.append((when, view))
-        stops = model.ends_at(view, now)
-        if stops is not None:
-            at = Gtk.Label(label=f"·  stops by itself at {stops.astimezone():%H:%M}", xalign=0)
-            at.add_css_class("dim-label")
-            at.set_valign(Gtk.Align.CENTER)
-            line.append(at)
-        spacer = Gtk.Box()
-        spacer.set_hexpand(True)
-        line.append(spacer)
+        title.set_hexpand(True)
+        line.append(title)
         if view["uuid"] in page._busy:
             line.append(_spinner())
         else:
             page._pane_actions(line, view)
         line.append(page._card_menu(view, stop=False))
         top.append(line)
+
+        status = Gtk.Box(spacing=8)
+        badge = Gtk.Box(spacing=6)
+        badge.add_css_class("ee-badge")
+        badge.add_css_class(view["style"])
+        badge.set_valign(Gtk.Align.CENTER)
+        badge.append(Gtk.Label(label=view["label"]))
+        status.append(badge)
+        when = Gtk.Label(label=model.time_text(view, now), xalign=0)
+        when.set_valign(Gtk.Align.CENTER)
+        status.append(when)
+        page._timers.append((when, view))
+        stops = model.ends_at(view, now)
+        if stops is not None:
+            at = Gtk.Label(label=f"·  stops by itself at {stops.astimezone():%H:%M}", xalign=0)
+            at.add_css_class("dim-label")
+            at.set_valign(Gtk.Align.CENTER)
+            status.append(at)
+        top.append(status)
 
         fraction = model.time_fraction(view, now)
         if fraction is not None:
@@ -907,7 +950,10 @@ class DetailsPane:
         sub.add_css_class("dim-label")
         sub.add_css_class("caption")
         top.append(sub)
-        return inner
+
+        self.machines.set_margin_top(6)
+        top.append(self.machines)
+        return card
 
     def load(self):
         self.page.plugin.details(self.view, self._loaded)
@@ -915,19 +961,60 @@ class DetailsPane:
     def _loaded(self, fresh, error):
         # A pane the sidebar has since replaced is filled all the same: it is
         # off screen and goes when the last reference does.
-        self.prefs.remove(self.loading)
+        self.machines.remove(self.loading)
         if error:
-            group = Adw.PreferencesGroup()
-            group.set_description(f"Could not load the machines: {error}")
-            self.prefs.add(group)
+            label = Gtk.Label(label=f"Could not load the machines: {error}", xalign=0, wrap=True)
+            label.add_css_class("dim-label")
+            self.machines.append(label)
             return
+        machines = fresh["machines"]
+        self.count.set_label(str(len(machines)))
+        several = len(machines) > 1
+        self.hint.set_visible(several)
         running = fresh["state"] == model.RUNNING
-        for m in fresh["machines"]:
-            self.prefs.add(self._machine(fresh, m, running))
+        for i, m in enumerate(machines):
+            self.machines.append(self._machine(fresh, m, running, several, open_=(i == 0)))
+        if not machines:
+            label = Gtk.Label(label="No machines yet", xalign=0)
+            label.add_css_class("dim-label")
+            self.machines.append(label)
 
-    def _machine(self, fresh, m, running):
-        group = Adw.PreferencesGroup(title=m["title"])
-        up = running and m["state"] == model.RUNNING
+    def _machine(self, fresh, m, running, several, open_=True):
+        """One machine's tile: logo, name (and recipe, when the name is
+        not the recipe), address and size, SSH; then its command and stacks,
+        folded away for all but the first of several machines."""
+        tile = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        tile.add_css_class("ee-machine")
+        _pad(tile, 14)
+
+        head = Gtk.Box(spacing=12)
+        head.append(self.page.logo_chip(m["logo"], m["recipe"], 28))
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        text.set_hexpand(True)
+        text.set_valign(Gtk.Align.CENTER)
+        names = Gtk.Box(spacing=8)
+        name = Gtk.Label(label=m["title"], xalign=0)
+        name.add_css_class("heading")
+        name.set_ellipsize(Pango.EllipsizeMode.END)
+        names.append(name)
+        if m["recipe"] and m["recipe"] != m["title"]:
+            recipe = Gtk.Label(label=m["recipe"], xalign=0)
+            recipe.add_css_class("caption")
+            recipe.add_css_class("dim-label")
+            recipe.set_ellipsize(Pango.EllipsizeMode.END)
+            names.append(recipe)
+        text.append(names)
+        facts = Gtk.Box(spacing=4)
+        host = _chip(m["uuid"], "ee-host")
+        host.set_tooltip_text(connections.host(m["uuid"]))
+        host.set_selectable(True)
+        facts.append(host)
+        for part in model.size_parts(m["size"]):
+            facts.append(_chip(part, "ee-spec"))
+        text.append(facts)
+        head.append(text)
+
+        up = running and m["state"] in (model.RUNNING, None)
         if up:
             def ssh():
                 if self.on_ssh is not None:
@@ -935,50 +1022,84 @@ class DetailsPane:
                 self.page.plugin.ssh(fresh, m)
 
             button = _suffix_button("SSH", ssh, "suggested-action")
+            button.set_child(Adw.ButtonContent(icon_name="utilities-terminal-symbolic", label="SSH"))
             button.set_tooltip_text(f"Open a terminal on {m['title']}")
-            group.set_header_suffix(button)
+            head.append(button)
+        elif m["state"] in model.LABELS:
+            state = _chip(model.LABELS[m["state"]], "caption")
+            state.add_css_class("dim-label")
+            head.append(state)
+        tile.append(head)
+
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        body.append(self._command(m))
+        body.append(self._stacks(m))
+        if several:
+            revealer = Gtk.Revealer(reveal_child=open_)
+            revealer.set_child(body)
+            fold = Gtk.Button.new_from_icon_name("pan-down-symbolic" if open_ else "pan-end-symbolic")
+            fold.add_css_class("flat")
+            fold.set_valign(Gtk.Align.CENTER)
+            fold.set_tooltip_text("Command and stacks")
+
+            def toggle(_b):
+                shown = not revealer.get_reveal_child()
+                revealer.set_reveal_child(shown)
+                fold.set_icon_name("pan-down-symbolic" if shown else "pan-end-symbolic")
+
+            fold.connect("clicked", toggle)
+            head.append(fold)
+            tile.append(revealer)
         else:
-            group.set_description(model.LABELS[m["state"]])
+            tile.append(body)
+        return tile
 
-        recipe = Adw.ActionRow(title=m["recipe"] or "Recipe")
-        recipe.set_subtitle(model.size_text(m["size"]) or "Size not reported")
-        recipe.add_prefix(self.page.logo_chip(m["logo"], m["recipe"], 24))
-        group.add(recipe)
-
-        # The command itself, as the dashboard gives it: what someone pastes
-        # into a terminal of their own.
-        command = Adw.ActionRow(title="Command",
-                                subtitle=connections.ssh_command_line(m["uuid"], m["user"]))
-        command.add_css_class("property")
-        command.add_css_class("ee-mono")
-        command.set_subtitle_selectable(True)
-        command.add_prefix(Gtk.Image.new_from_icon_name("utilities-terminal-symbolic"))
+    def _command(self, m):
+        """The command itself, as the dashboard gives it: what someone
+        pastes into a terminal of their own."""
+        box = Gtk.Box(spacing=8)
+        box.add_css_class("ee-command")
+        box.set_margin_start(0)
+        icon = Gtk.Image.new_from_icon_name("utilities-terminal-symbolic")
+        icon.add_css_class("dim-label")
+        icon.set_margin_start(10)
+        box.append(icon)
+        line = Gtk.Label(label=connections.ssh_command_line(m["uuid"], m["user"]), xalign=0)
+        line.set_selectable(True)
+        line.set_ellipsize(Pango.EllipsizeMode.END)
+        line.set_hexpand(True)
+        line.set_tooltip_text("Paste this into a terminal of your own")
+        box.append(line)
         copy = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
         copy.add_css_class("flat")
         copy.set_tooltip_text("Copy ssh command")
         copy.set_valign(Gtk.Align.CENTER)
         copy.connect("clicked", lambda _b: self.page.copy_command(m))
-        command.add_suffix(copy)
-        group.add(command)
+        box.append(copy)
+        return box
 
-        stacks = Adw.ActionRow(title="Stacks")
-        stacks.add_prefix(Gtk.Image.new_from_icon_name("view-grid-symbolic"))
+    def _stacks(self, m):
+        row = Gtk.Box(spacing=10)
+        label = Gtk.Label(label="Stacks", xalign=0)
+        label.add_css_class("caption-heading")
+        label.add_css_class("dim-label")
+        label.set_valign(Gtk.Align.CENTER)
+        row.append(label)
         if m["stacks"]:
             chips = Gtk.FlowBox()
             chips.set_selection_mode(Gtk.SelectionMode.NONE)
-            chips.set_max_children_per_line(6)
+            chips.set_max_children_per_line(8)
             chips.set_column_spacing(6)
             chips.set_row_spacing(6)
-            chips.set_valign(Gtk.Align.CENTER)
-            chips.set_margin_top(8)
-            chips.set_margin_bottom(8)
+            chips.set_hexpand(True)
             for s in m["stacks"]:
                 chips.append(self._stack_chip(s))
-            stacks.add_suffix(chips)
+            row.append(chips)
         else:
-            stacks.set_subtitle("None, only what the recipe brings")
-        group.add(stacks)
-        return group
+            none = Gtk.Label(label="None, only what the recipe brings", xalign=0)
+            none.add_css_class("dim-label")
+            row.append(none)
+        return row
 
     def _stack_chip(self, s):
         chip = Gtk.Box(spacing=6)

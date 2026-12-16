@@ -243,12 +243,17 @@ def gb(mb):
     return f"{value:g} GB" if value >= 1 else f"{mb} MB"
 
 
+def size_parts(size):
+    """``["2 vCPU", "4 GB RAM", "20 GB disk"]``, or [] without a size."""
+    if not size or not size.get("cpu"):
+        return []
+    return [f"{size['cpu']} vCPU", f"{gb(size.get('ram_mb') or 0)} RAM",
+            f"{size.get('storage_gb') or 0} GB disk"]
+
+
 def size_text(size):
     """``2 vCPU · 4 GB RAM · 20 GB disk``, or "" without a size."""
-    if not size or not size.get("cpu"):
-        return ""
-    return (f"{size['cpu']} vCPU  ·  {gb(size.get('ram_mb') or 0)} RAM  ·  "
-            f"{size.get('storage_gb') or 0} GB disk")
+    return "  ·  ".join(size_parts(size))
 
 
 def pick_account(profile, accounts, wanted=None):
