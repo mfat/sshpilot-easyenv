@@ -640,3 +640,33 @@ def test_the_rail_uses_easyenvs_mark_only_where_sshpilot_bundles_it(monkeypatch)
     assert plugin_mod.rail_icon() == "network-server-symbolic"
     monkeypatch.setattr(Gio, "resources_get_info", lambda path, flags: (True, 1, 0))
     assert plugin_mod.rail_icon() == "easyenv-symbolic"
+
+
+def test_files_saves_the_machine_and_opens_the_file_manager(env):
+    p, ctx = env
+    sign_in_file()
+    opened = []
+    ctx.open_files = lambda nick: opened.append(nick) or True
+    view = plugin_mod.model.workspace_view(running())
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    assert p.can_open_files()
+    p.files(view, view["machines"][0])
+    assert opened == ["dev"] and list(ctx.saved) == ["dev"] and ctx.opened == []
+
+
+def test_files_with_none_listed_open_unsaved(env):
+    p, ctx = env
+    sign_in_file()
+    ctx.settings.set("machines_in_connections", "none")
+    calls = []
+    ctx.open_files = lambda nick: True
+    ctx.open_unsaved_connection = lambda data, files=False: calls.append((data["nickname"], files)) or True
+    view = plugin_mod.model.workspace_view(running())
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.files(view, view["machines"][0])
+    assert calls == [("dev", True)] and ctx.saved == {}
+
+
+def test_an_older_sshpilot_offers_no_files(env):
+    p, _ctx = env
+    assert not p.can_open_files()

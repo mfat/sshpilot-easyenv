@@ -478,3 +478,21 @@ def test_a_size_comes_as_parts_for_the_chips_and_as_one_line():
     assert model.size_parts(size) == ["2 vCPU", "4 GB RAM", "20 GB disk"]
     assert model.size_text(size) == "2 vCPU  ·  4 GB RAM  ·  20 GB disk"
     assert model.size_parts(None) == [] and model.size_text({"cpu": 0}) == ""
+
+
+def test_the_details_say_when_who_and_which_template():
+    view = model.workspace_view(dict(ws("w", "active"), created_at="2026-01-01T11:54:00Z",
+                                     creator={"first_name": "Mehdi", "last_name": "mFat"}), now=NOW)
+    view["raw"].pop("start_time", None)
+    line = model.created_line(view, NOW, "Ubuntu 26.04 LTS")
+    assert line.startswith("Created ") and " by Mehdi mFat" in line
+    assert line.endswith(" · from the template Ubuntu 26.04 LTS")
+    assert " · from" not in model.created_line(view, NOW)
+
+
+def test_a_template_is_named_from_itself_or_the_catalog():
+    catalog = [{"uuid": "t1", "title": "Kubernetes"}]
+    assert model.template_name({"workspace_template": {"title": "K3s"}}) == "K3s"
+    assert model.template_name({"workspace_template": "t1"}, catalog) == "Kubernetes"
+    assert model.template_name({"workspace_template": "t2"}, catalog) == ""
+    assert model.template_name({"workspace_template": None}, catalog) == ""

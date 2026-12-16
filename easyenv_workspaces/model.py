@@ -440,6 +440,34 @@ def subtitle(view, now):
     return "  ·  ".join(parts)
 
 
+def template_name(raw, templates=()):
+    """The name of the template a workspace was made from, or "".
+
+    The API's ``workspace_template`` is the template itself, its uuid, or
+    null; a uuid is looked up in ``templates`` (``template_choices``)."""
+    t = (raw or {}).get("workspace_template")
+    if isinstance(t, dict):
+        return str(t.get("title") or t.get("name") or "")
+    if isinstance(t, (str, int)) and str(t):
+        return next((c["title"] for c in templates or () if c.get("uuid") == str(t)), "")
+    return ""
+
+
+def created_line(view, now, template=""):
+    """The details' line under the time bar: "Created 6m ago by Mehdi mFat
+    · from the template Ubuntu 26.04 LTS", each part only when known."""
+    when = ago(view["raw"].get("start_time") or view["created_at"], now)
+    first = "Created"
+    if when:
+        first += f" {when}"
+    if view["owner"]:
+        first += f" by {view['owner']}"
+    parts = [first] if first != "Created" else []
+    if template:
+        parts.append(f"from the template {template}")
+    return " · ".join(parts)
+
+
 def time_text(view, now):
     """The line in a card's corner."""
     state = view["state"]
