@@ -496,3 +496,36 @@ def test_a_template_is_named_from_itself_or_the_catalog():
     assert model.template_name({"workspace_template": "t1"}, catalog) == "Kubernetes"
     assert model.template_name({"workspace_template": "t2"}, catalog) == ""
     assert model.template_name({"workspace_template": None}, catalog) == ""
+
+
+# --- adding a machine to a workspace -----------------------------------------
+
+def test_add_machine_needs_an_hour_left_on_a_running_workspace():
+    long = model.workspace_view(ws("a", "active", remaining_time=2 * 3600 * 1000), NOW, NOW)
+    short = model.workspace_view(ws("b", "active", remaining_time=50 * 60 * 1000), NOW, NOW)
+    waiting = model.workspace_view(ws("c", "not_started"), NOW, NOW)
+    assert model.can_add_machine(long, NOW) == (True, "")
+    assert model.can_add_machine(short, NOW) == (False, "Needs at least an hour left in the workspace")
+    assert model.can_add_machine(waiting, NOW) == (True, "")
+
+
+def test_add_machine_is_not_offered_for_an_ended_workspace_and_waits_while_starting():
+    assert model.can_add_machine(model.workspace_view(ws("e", "stopped"), NOW, NOW), NOW) is None
+    assert model.can_add_machine(model.workspace_view(ws("f", "failed"), NOW, NOW), NOW) is None
+    starting = model.workspace_view(ws("s", "in_progress"), NOW, NOW)
+    assert model.can_add_machine(starting, NOW) == (False, "Wait until the workspace is running")
+
+
+def test_add_machine_stops_at_the_plans_limit():
+    full = model.workspace_view(ws("a", "not_started"), NOW, NOW)
+    assert model.can_add_machine(full, NOW, max_machines=len(full["machines"]))[0] is False
+
+
+def test_a_new_machine_is_named_after_its_recipe_and_numbered_on_a_clash():
+    recipe = {"uuid": "r1", "title": "Ubuntu 24.04"}
+    spec = {"recipe": recipe, "stacks": [("python", {"version": "3.13"})], "size": None}
+    body = model.box_body(spec, ["Ubuntu 24.04"], 1)
+    assert body == {"title": "Ubuntu 24.04 2", "recipe": "r1", "position": 1,
+                    "stacks": [{"stack_recipe": "python", "vars": {"version": "3.13"}}]}
+    assert model.box_body(spec, ["Ubuntu 24.04", "Ubuntu 24.04 2"], 2)["title"] == "Ubuntu 24.04 3"
+    assert model.box_body(spec, [], 0)["title"] == "Ubuntu 24.04"

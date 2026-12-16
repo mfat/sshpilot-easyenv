@@ -89,6 +89,10 @@ class FakeClient:
         self._call("create", body)
         return {"uuid": "new1", **body}
 
+    def add_box(self, uuid, body):
+        self._call("add_box", uuid, body)
+        return dict(body, uuid="new-box")
+
     def start(self, uuid):
         self._call("start", uuid)
 
@@ -670,3 +674,25 @@ def test_files_with_none_listed_open_unsaved(env):
 def test_an_older_sshpilot_offers_no_files(env):
     p, _ctx = env
     assert not p.can_open_files()
+
+
+def test_add_machine_sends_one_box_named_after_its_recipe(env):
+    p, ctx = env
+    sign_in_file()
+    view = plugin_mod.model.workspace_view(running())
+    recipe = {"uuid": "r1", "title": "Ubuntu"}
+    p.add_machine(view, {"recipe": recipe, "stacks": [], "size": None})
+    (call,) = [c for c in FakeClient.calls if c[0] == "add_box"]
+    assert call[3] == "ws1"
+    assert call[4] == {"title": "Ubuntu", "recipe": "r1", "position": 1}
+    assert any("Adding Ubuntu to dev" in n for n in ctx.notes)
+    assert ("busy", "ws1", True) in p.page.events and ("busy", "ws1", False) in p.page.events
+
+
+def test_add_machine_refused_by_easyenv_says_why(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.fail = {"add_box": ApiError("a box must stay up for at least 1 h", 400)}
+    view = plugin_mod.model.workspace_view(running())
+    p.add_machine(view, {"recipe": {"uuid": "r1", "title": "Ubuntu"}, "stacks": [], "size": None})
+    assert any("Could not add a machine to dev" in n and "1 h" in n for n in ctx.notes)
