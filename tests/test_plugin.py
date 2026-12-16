@@ -755,3 +755,12 @@ def test_the_account_button_shows_the_persons_name_for_a_personal_account(env):
     calls = len([c for c in FakeClient.calls if c[0] == "me"])
     p.refresh()
     assert len([c for c in FakeClient.calls if c[0] == "me"]) == calls   # fetched once
+
+
+def test_the_first_refresh_after_an_update_rewrites_easyenv_connections_once(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.workspaces_answer = [running()]
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.refresh()
+    assert ctx.settings["connection_format"] == plugin_mod.connections.FORMAT

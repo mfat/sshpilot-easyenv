@@ -18,7 +18,7 @@ def test_machines_are_reached_through_the_gateway_with_a_key():
     data = conn.connection_data("dev", machine(password="pw"))
     assert "proxy_command" not in data  # sshPilot's daemon drops that field
     lines = data["extra_ssh_config"].splitlines()
-    assert lines[0] == ("ProxyCommand ssh -o StrictHostKeyChecking=accept-new "
+    assert lines[0] == ("ProxyCommand ssh -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR "
                         "-o ExitOnForwardFailure=yes -W %h:%p easyenv@ssh.easyenv.io")
     assert "StrictHostKeyChecking accept-new" in lines
     assert data["hostname"] == "AbC123.box.easyenv.io"
@@ -247,3 +247,23 @@ def test_a_single_machine_opened_goes_in_the_easyenv_group_too():
     ctx = Named()
     conn.save_workspace(ctx, {"title": "dev", "machines": [machine("a", "node")]})
     assert ctx.group_name == "EasyEnv" and ctx.groups == [("dev", "g1")]
+
+
+def test_the_gateway_hop_does_not_print_the_gateways_banner():
+    """The gateway greets every client with "Add your public key ..."
+    before it checks the key; the hop runs with LogLevel=ERROR so that
+    greeting does not land in the terminal."""
+    data = conn.connection_data("dev", machine())
+    proxy = next(line for line in data["extra_ssh_config"].splitlines()
+                 if line.startswith("ProxyCommand"))
+    assert "-o LogLevel=ERROR" in proxy and proxy.endswith("-W %h:%p easyenv@ssh.easyenv.io")
+
+
+def test_saved_connections_of_an_older_format_are_rewritten_once():
+    ctx = SyncCtx([Saved("lab-web", conn.host("a")), Saved("mine", "example.com")])
+    views = [ws("lab", "running", mstate("a", "web"), mstate("b", "db"))]
+    conn.sync(ctx, views, conn.NONE, rewrite=False)
+    assert ("update", "lab-web") not in ctx.calls
+    ctx = SyncCtx([Saved("lab-web", conn.host("a")), Saved("mine", "example.com")])
+    conn.sync(ctx, views, conn.ALL_RUNNING, rewrite=True)
+    assert ("update", "lab-web") in ctx.calls and ("update", "mine") not in ctx.calls
