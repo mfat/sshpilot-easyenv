@@ -1,9 +1,17 @@
 # EasyEnv reference
 
-EasyEnv's own documentation, saved as Markdown on 2026-12-17, so changes to
-the plugin can be checked against what EasyEnv says its API, CLI and
-concepts are. Each file starts with its source URL. When a page here and the
-live site disagree, the live site wins; refresh the copy.
+EasyEnv's own documentation, saved as Markdown, so changes to the plugin can
+be checked against what EasyEnv says its API, CLI and concepts are. Each
+file starts with its source URL and the date its content last changed.
+
+**Keeping it current:** `python3 scripts/refresh-easyenv-docs.py` fetches
+every page again and rewrites only those whose content changed, so
+`git diff` shows what EasyEnv changed (`--check` reports without writing).
+The weekly workflow `.github/workflows/refresh-easyenv-docs.yml` runs it
+every Monday and puts any change up for review: a pull request, or a branch
+and an issue when Actions may not open pull requests. New pages in the API,
+CLI and labs sections are listed in `NEW_PAGES.md`; add them to `PAGES` in
+the script (or to `IGNORED`). The live site wins over a stale copy.
 
 ## API
 

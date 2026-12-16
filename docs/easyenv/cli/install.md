@@ -6,6 +6,7 @@
 Install the easyenv CLI with one line on macOS, Linux or Windows, then sign in from the dashboard's Command line page. It is a single static Go binary; releases and the install scripts live at github.com/donedeploy/easyenv-cli.
 
 ## The Command line page
+
 The quickest start is in the dashboard: open the profile menu (your name at the bottom of the sidebar) and click **Command line**. The page takes you through three steps, with every command ready to copy:
 
 1. **Install**: the install line for *macOS and Linux* or *Windows*. Run it again to upgrade.
@@ -16,9 +17,11 @@ Below the steps, *Commands you will use* lists the everyday commands (click one 
 dashboard.easyenv.io/connect/cli[ (opens the full-size picture)](https://easyenv.io/static/docs/cli/command-line.webp)Command line, from the profile menu. Generate token puts your token into the login command for you.
 
 ## Source of truth
+
 Pre-built CLI binaries, the canonical install manual, and the issue tracker all live in one place on GitHub:
 
 ## Install
+
 On macOS and Linux:
 ```sh
 curl -fsSL https://get.easyenv.io/cli | sh
@@ -57,6 +60,7 @@ Available Commands:
 The CLI still calls a lab a `workspace` (or `ws`): the commands are older than the name Lab, and scripts depend on them.
 
 ## Shell completion
+
 The CLI ships with completion scripts for bash, zsh, fish, and PowerShell.
 ```sh
 # zsh (one-off)
@@ -73,6 +77,7 @@ easyenv completion fish > ~/.config/fish/completions/easyenv.fish
 ```
 
 ## Upgrade
+
 Run the install line again: it replaces the `easyenv` already on your `PATH` where it is, so you never end up with two copies. The CLI checks for a newer release at most once a day and, when there is one, prints a one-line notice on stderr after the command finishes. It never checks in CI; set `EASYENV_NO_UPDATE_CHECK=1` to turn it off anywhere else.
 
 File issues and feature requests at [github.com/donedeploy/easyenv-cli/issues](https://github.com/donedeploy/easyenv-cli/issues).

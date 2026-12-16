@@ -15,8 +15,10 @@ from `docs/easyenv/README.md`.
   headers, pagination, error handling, config-file locations and
   precedence, and the wording of EasyEnv concepts in the UI ("lab", not
   "workspace").
-- The live site wins over the saved copy. If a page looks out of date,
-  fetch it again and update the file in the same change.
+- The live site wins over the saved copy. Refresh it with
+  `python3 scripts/refresh-easyenv-docs.py` (a weekly workflow does the same
+  and puts changes up for review); a docs change that affects the plugin
+  goes with the plugin change it needs.
 - The lab endpoints the plugin uses are the dashboard's, not the documented
   interview API, and can change without notice: when the docs say nothing,
   verify against the real API (read-only where possible) rather than

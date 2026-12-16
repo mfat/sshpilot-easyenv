@@ -1,0 +1,72 @@
+name: refresh EasyEnv docs
+
+# Once a week, fetch EasyEnv's documentation again (scripts/refresh-easyenv-docs.py)
+# and, when a page changed or a new one appeared, put the change up for review:
+# a pull request when the repository lets Actions open one ("Allow GitHub Actions
+# to create and approve pull requests"), otherwise a branch and an issue linking
+# to it.
+on:
+  schedule:
+    - cron: "17 6 * * 1"      # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: refresh-easyenv-docs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: easyenv-docs-update
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the pages again
+        run: python3 scripts/refresh-easyenv-docs.py | tee refresh.log
+
+      - name: Anything changed?
+        id: diff
+        run: |
+          if [ -n "$(git status --porcelain docs/easyenv)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Put the change up for review
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add docs/easyenv
+          git commit -m "Docs: EasyEnv's documentation changed" -m "$(cat refresh.log)"
+          git push --force origin "$BRANCH"
+
+          body="$(printf 'EasyEnv changed pages saved in docs/easyenv/:\n\n```\n%s\n```\n\nCheck the diff against the plugin (API calls, config handling, wording) before merging. Pages listed in docs/easyenv/NEW_PAGES.md are new on the site: add them to PAGES in scripts/refresh-easyenv-docs.py, or to IGNORED.' "$(cat refresh.log)")"
+          title="EasyEnv docs changed"
+
+          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q .; then
+            echo "The open pull request now has the latest pages."
+          elif gh pr create --head "$BRANCH" --base "${{ github.event.repository.default_branch }}" \
+                --title "$title" --body "$body"; then
+            echo "Opened a pull request."
+          else
+            # Actions may not open pull requests here: say so in an issue.
+            compare="${{ github.server_url }}/${{ github.repository }}/compare/${{ github.event.repository.default_branch }}...$BRANCH"
+            existing="$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')"
+            note="$(printf '%s\n\nThe change is on the branch %s: %s\n\n(Actions may not open pull requests in this repository; turn on "Allow GitHub Actions to create and approve pull requests" in Settings, Actions, to get one.)' "$body" "$BRANCH" "$compare")"
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body "$note"
+            else
+              gh issue create --title "$title" --body "$note"
+            fi
+          fi

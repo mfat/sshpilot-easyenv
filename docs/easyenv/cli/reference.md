@@ -6,6 +6,7 @@
 A flat list of every easyenv command. Use it as a cheat sheet alongside the per-command --help output.
 
 ## Global flags
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | -o, --output |  | table (default), json or yaml. |
@@ -14,6 +15,7 @@ A flat list of every easyenv command. Use it as a cheat sheet alongside the per-
 | -v, --version |  | Print the version, commit and build date. |
 
 ## auth
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | auth login --token T |  | Check a service token and save it to the config file. --server for another API. |
@@ -22,6 +24,7 @@ A flat list of every easyenv command. Use it as a cheat sheet alongside the per-
 | auth token |  | Print the saved token (for piping into curl, etc.). |
 
 ## account
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | account list |  | List accounts you belong to. |
@@ -29,6 +32,7 @@ A flat list of every easyenv command. Use it as a cheat sheet alongside the per-
 | account current |  | Print the active account. |
 
 ## workspace (ws)
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | ws list |  | List labs. --status, --search, --shared, --sort, --page, --limit. |
@@ -44,6 +48,7 @@ A flat list of every easyenv command. Use it as a cheat sheet alongside the per-
 | ws delete <uuid> |  | Delete a lab. --force skips the prompt. |
 
 ## machine (m)
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | machine list -w <ws> |  | List machines in a lab. |
@@ -63,6 +68,7 @@ A flat list of every easyenv command. Use it as a cheat sheet alongside the per-
 | machine vm-id <m> -w <ws> |  | Print the underlying VM ID. |machine list -w <ws>List machines in a lab.machine get <m> -w <ws>Inspect one machine.machine start | stop | restart <m> -w <ws>Machine lifecycle.machine extend <m> -w <ws> --duration 1hExtend the machine TTL.machine delete <m>Not available from the CLI: remove one machine in the web console, or delete the whole lab with ws delete.machine ssh <m>Interactive SSH session through the broker. --dry-run prints the command.machine exec <m> -- <cmd>Run a command, return its exit code. -t for a TTY.machine port-forward <m> PORT |
 
 ## here
+
 Acts on the lab described by `.easyenv/workspace.yml` in the current directory or a parent.
 
 | Field | Type | What it does |
@@ -76,12 +82,14 @@ Acts on the lab described by `.easyenv/workspace.yml` in the current directory o
 | here down |  | Stop and delete the lab. --force. |
 
 ## recipe
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | recipe list |  | List recipes. --search, --type. |
 | recipe get <name|uuid> |  | Inspect a recipe. |
 
 ## stack
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | stack list |  | List stack recipes (catalog of attachable services). |
@@ -94,6 +102,7 @@ Acts on the lab described by `.easyenv/workspace.yml` in the current directory o
 | stack remove <instance> -w <ws> |  | Remove a stack. --force skips the prompt. |
 
 ## template
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | template list |  | List lab templates. |
@@ -101,6 +110,7 @@ Acts on the lab described by `.easyenv/workspace.yml` in the current directory o
 | template use <uuid> |  | Create a lab from it. --title. |
 
 ## storage
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | storage list |  | List account files. --type recipe | shared_file | artifact. |
@@ -110,6 +120,7 @@ Acts on the lab described by `.easyenv/workspace.yml` in the current directory o
 | storage quota |  | Show usage and limit. |storage listList account files. --type recipe | shared_file |
 
 ## ssh-key
+
 The public keys on your profile. A machine trusts them for your own ssh client, in every account you belong to. A machine picks the keys up when it is built, so a key you add reaches the machines you create from then on; one already running keeps the keys it booted with until it is rebuilt.
 
 | Field | Type | What it does |
@@ -119,6 +130,7 @@ The public keys on your profile. A machine trusts them for your own ssh client, 
 | ssh-key rm <uuid|fingerprint|label> |  | Remove a key. Running machines keep it until rebuilt. |
 
 ## config
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | config view |  | Print effective config. |
@@ -127,6 +139,7 @@ The public keys on your profile. A machine trusts them for your own ssh client, 
 | config path |  | Print the config file path. |
 
 ## Misc
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | status |  | Print the server, whether the token works, and the active account. |

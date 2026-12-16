@@ -66,6 +66,7 @@ easyenv ws delete <workspace-uuid> --force
 ```
 
 ## SSH into a machine
+
 Machines are reached through the EasyEnv connection broker: the box dials out, so there is no VPN, no DNS and no public port. SSH works per machine:
 ```sh
 # Find the machine UUIDs
@@ -81,12 +82,14 @@ easyenv machine exec <machine-uuid> -- uname -a
 See [Manage machines from the CLI](https://easyenv.io/docs/cli/machines) for port forwarding, file copy, and plain `ssh` through a ProxyCommand.
 
 ## Members
+
 List who a lab is shared with, and their access. Adding and removing people stays in the dashboard (see [Sharing and members](https://easyenv.io/docs/workspaces/sharing)).
 ```sh
 easyenv ws members <workspace-uuid>
 ```
 
 ## Project labs
+
 Commit a `.easyenv/workspace.yml` to a repo and the `here` commands find its lab from any directory inside it:
 ```sh
 easyenv here up --wait 10m          # create or reuse the lab

@@ -6,6 +6,7 @@
 A flat dictionary of every term we use across the dashboard, the CLI, and the API.
 
 ## Core terms
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | Account |  | A person or an organization. Holds the members, the plan, the files and everything made in it. |
@@ -18,6 +19,7 @@ A flat dictionary of every term we use across the dashboard, the CLI, and the AP
 | TTL |  | Time-to-live. When it runs out, the lab stops on its own. |
 
 ## Products
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | Engineering Lab |  | Labs for your own work: build, test, demo and share real machines. |
@@ -27,6 +29,7 @@ A flat dictionary of every term we use across the dashboard, the CLI, and the AP
 | Interview |  | The hiring product: Tests, candidates and their results. Interview (Company) for the hiring team, Interview (Candidate) for the person being interviewed. |
 
 ## People and access
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | Profile |  | A single user, email-verified. |
@@ -36,6 +39,7 @@ A flat dictionary of every term we use across the dashboard, the CLI, and the AP
 | Service token |  | A long-lived personal token used by the CLI, the API and CI. |
 
 ## Hiring terms
+
 | Field | Type | What it does |
 | --- | --- | --- |
 | Test |  | A reusable assessment: the questions and the machine they run on. One Test, many candidate interviews. |
