@@ -696,3 +696,49 @@ def test_add_machine_refused_by_easyenv_says_why(env):
     view = plugin_mod.model.workspace_view(running())
     p.add_machine(view, {"recipe": {"uuid": "r1", "title": "Ubuntu"}, "stacks": [], "size": None})
     assert any("Could not add a machine to dev" in n and "1 h" in n for n in ctx.notes)
+
+
+def _two_machine_lab():
+    boxes = [dict(BOX, uuid="M1", title="web", status="started"),
+             dict(BOX, uuid="M2", title="db", status="started")]
+    return running(boxes=boxes)
+
+
+def test_a_lab_with_several_machines_opens_in_one_split_view(env):
+    p, ctx = env
+    sign_in_file()
+    splits = []
+    ctx.open_split_view = lambda targets, title=None: splits.append((targets, title)) or True
+    FakeClient.details = {"ws1": _two_machine_lab()}
+    p.ssh_lab(plugin_mod.model.workspace_view(_two_machine_lab()))
+    assert splits == [(["dev-web", "dev-db"], "dev")]
+    assert set(ctx.saved) == {"dev-web", "dev-db"} and ctx.opened == []
+
+
+def test_a_lab_with_none_listed_opens_unsaved_panes(env):
+    p, ctx = env
+    sign_in_file()
+    ctx.settings.set("machines_in_connections", "none")
+    ctx.open_unsaved_connection = lambda data, files=False: True
+    splits = []
+    ctx.open_split_view = lambda targets, title=None: splits.append(targets) or True
+    FakeClient.details = {"ws1": _two_machine_lab()}
+    p.ssh_lab(plugin_mod.model.workspace_view(_two_machine_lab()))
+    (targets,) = splits
+    assert [t["nickname"] for t in targets] == ["dev-web", "dev-db"] and ctx.saved == {}
+
+
+def test_a_one_machine_lab_opens_as_ssh_does(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.details = {"ws1": running(boxes=[dict(BOX, status="started")])}
+    p.ssh_lab(plugin_mod.model.workspace_view(running(boxes=[dict(BOX, status="started")])))
+    assert ctx.opened == ["dev"]
+
+
+def test_an_sshpilot_without_split_views_opens_a_tab_each(env):
+    p, ctx = env
+    sign_in_file()
+    FakeClient.details = {"ws1": _two_machine_lab()}
+    p.ssh_lab(plugin_mod.model.workspace_view(_two_machine_lab()))
+    assert ctx.opened == ["dev-web", "dev-db"]
