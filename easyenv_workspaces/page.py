@@ -70,6 +70,9 @@ progressbar.ee-timebar.ee-low > trough > progress { background-color: #e8743b; }
 .ee-mono .subtitle { font-family: monospace; }
 .ee-chip { border-radius: 8px; padding: 3px 8px 3px 4px;
            border: 1px solid alpha(currentColor, 0.12); }
+.ee-step { min-width: 24px; min-height: 24px; border-radius: 99px; font-weight: 700;
+           font-size: 12px; background-color: alpha(currentColor, 0.1); }
+button.ee-wide { min-height: 40px; font-weight: 700; }
 .ee-note { border-radius: 10px; padding: 8px 8px 8px 14px;
            background-color: @card_bg_color; border: 1px solid alpha(currentColor, 0.1); }
 .ee-badge { border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
@@ -87,9 +90,6 @@ progressbar.ee-timebar.ee-low > trough > progress { background-color: #e8743b; }
 }
 .ee-logo { background-color: #e5e7eb; border-radius: 99px; padding: 3px; }
 .ee-stack-group { font-weight: 700; opacity: 0.6; }
-.ee-tile { border-radius: 10px; padding: 10px 12px; }
-.ee-tile:checked { background-color: alpha(@accent_bg_color, 0.14);
-                   box-shadow: inset 0 0 0 2px @accent_bg_color; color: inherit; }
 .ee-logo.ee-stack { border-radius: 6px; background-color: alpha(currentColor, 0.08); }
 .ee-more { background-color: alpha(currentColor, 0.1); border-radius: 99px;
            padding: 0 6px; font-size: 11px; font-weight: 600; }
@@ -99,8 +99,6 @@ progressbar.ee-timebar.ee-low > trough > progress { background-color: #e8743b; }
 .ee-c0{background:#e95420;} .ee-c1{background:#3776ab;} .ee-c2{background:#3c873a;}
 .ee-c3{background:#76b900;} .ee-c4{background:#336791;} .ee-c5{background:#00add8;}
 .ee-c6{background:#8250df;} .ee-c7{background:#d83b01;}
-.ee-gate-logo { border-radius: 18px; background: @accent_bg_color; color: #ffffff;
-                padding: 14px; }
 .ee-banner { border-radius: 10px; padding: 10px 14px;
              background-color: alpha(@error_color, 0.12); }
 .ee-banner.low { background-color: alpha(@warning_color, 0.14); }
@@ -366,13 +364,15 @@ class Page:
         return box
 
     def _build_gate(self):
-        clamp = Adw.Clamp(maximum_size=440)
+        """Signing in: the mark, one line on what this is, the two steps
+        (copy the token from the dashboard, paste it here) and Sign in."""
+        clamp = Adw.Clamp(maximum_size=420)
         clamp.set_valign(Gtk.Align.CENTER)
         col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         _margins(col, 32)
 
         logo = Gtk.Image.new_from_file(COLOR_ICON)
-        logo.set_pixel_size(64)
+        logo.set_pixel_size(56)
         logo.set_halign(Gtk.Align.CENTER)
         col.append(logo)
 
@@ -381,19 +381,24 @@ class Page:
         col.append(title)
         col.append(_label(
             "Create workspaces on easyenv.io and open their machines as ordinary "
-            "SSH connections. No VPN, no public IP, nothing else to install.",
-            "dim-label", xalign=0.5, wrap=True))
+            "SSH connections.", "dim-label", xalign=0.5, wrap=True))
 
         steps = Adw.PreferencesGroup()
         steps.set_margin_top(12)
-        step1 = Adw.ActionRow(title="1. Copy your token",
-                              subtitle="The dashboard shows it on its Integration page")
-        open_btn = _text_button("Open dashboard", self._open_token_page, "pill")
+        step1 = Adw.ActionRow(title="Copy your token",
+                              subtitle="From the dashboard's Integration page")
+        step1.add_prefix(_label("1", "ee-step", xalign=0.5))
+        open_btn = Gtk.Button()
+        open_btn.set_child(Adw.ButtonContent(icon_name="external-link-symbolic",
+                                             label="Open dashboard"))
+        open_btn.set_valign(Gtk.Align.CENTER)
+        open_btn.connect("clicked", lambda _b: self._open_token_page())
         step1.add_suffix(open_btn)
         step1.set_activatable_widget(open_btn)
         steps.add(step1)
 
-        self._token_row = Adw.PasswordEntryRow(title="2. Paste it here")
+        self._token_row = Adw.PasswordEntryRow(title="Paste it here")
+        self._token_row.add_prefix(_label("2", "ee-step", xalign=0.5))
         self._token_row.connect("entry-activated", lambda _r: self._sign_in())
         self._token_row.connect("changed", lambda _r: self._gate_error.set_visible(False))
         steps.add(self._token_row)
@@ -405,16 +410,14 @@ class Page:
 
         self._signin_btn = Gtk.Button(label="Sign in")
         self._signin_btn.add_css_class("suggested-action")
-        self._signin_btn.add_css_class("pill")
-        self._signin_btn.set_halign(Gtk.Align.CENTER)
+        self._signin_btn.add_css_class("ee-wide")
         self._signin_btn.set_margin_top(6)
         self._signin_btn.connect("clicked", lambda _b: self._sign_in())
         col.append(self._signin_btn)
 
         col.append(_label(
-            "The token is kept where the easyenv CLI keeps it "
-            "(~/.config/easyenv/config.yaml, readable only by you), so the CLI "
-            "is signed in too.", "dim-label", "caption", xalign=0.5, wrap=True))
+            "Saved in ~/.config/easyenv/config.yaml, shared with the easyenv CLI.",
+            "dim-label", "caption", xalign=0.5, wrap=True))
         clamp.set_child(col)
         return clamp
 

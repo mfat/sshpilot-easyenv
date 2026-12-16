@@ -53,10 +53,11 @@ the plugin shows how much time is left and links to more when you need it.
   machines you open from EasyEnv then open without being saved, and none is
   ever listed. (sshPilot 6.6 and earlier save a machine you open and list it
   while it runs.)
-- **Create workspaces** in two steps. First, **start from** a template (a
-  searchable gallery of the dashboard's templates, the account's own first)
-  or from blank; then the machines, with the choice folded into one row
-  and a Change button to go back. Each machine has its own recipe
+- **Create workspaces** on one screen: on the left, **start from** Blank or
+  a template (a searchable list of the dashboard's templates, the account's
+  own first); on the right, the name, how long it runs, and the machines,
+  laid out from what you picked. (In a narrow window the list comes first
+  and the machines after.) Each machine has its own recipe
   (searchable, with logos), its **size** (vCPU, RAM, disk, from the recipe's
   default up to the plan's cap, or fixed where the plan fixes it), and its
   **stacks**, added one by one from a searchable list (languages come with

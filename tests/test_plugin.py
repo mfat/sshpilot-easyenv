@@ -574,6 +574,16 @@ def test_choosing_the_setting_saves_it_and_refreshes(env):
     assert ctx.settings["machines_in_connections"] == "running"
 
 
+def test_the_default_stop_after_is_saved_and_an_unknown_one_reads_as_the_first(env):
+    p, ctx = env
+    assert p.default_duration() == "1 hour"
+    p.set_default_duration("4 hours")
+    assert ctx.settings["default_duration"] == "4 hours"
+    assert p.default_duration() == "4 hours"
+    ctx.settings.set("default_duration", "a fortnight")
+    assert p.default_duration() == "1 hour"
+
+
 def test_the_list_follows_the_workspaces_with_the_page_closed(env):
     p, ctx = env
     sign_in_file()
