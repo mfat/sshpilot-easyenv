@@ -60,9 +60,10 @@ CSS = """
   .ee-status.ee-failed { color: #ff8a80; }
 }
 .ee-time-low { color: #c2410c; font-weight: 600; }
-button.ee-ssh { background-color: alpha(@accent_bg_color, 0.14); color: @accent_color;
-                font-weight: 600; }
-button.ee-ssh:hover { background-color: alpha(@accent_bg_color, 0.22); }
+button.ee-ssh, menubutton.ee-ssh > button {
+  background-color: alpha(@accent_bg_color, 0.14); color: @accent_color; font-weight: 600; }
+button.ee-ssh:hover, menubutton.ee-ssh > button:hover {
+  background-color: alpha(@accent_bg_color, 0.22); }
 progressbar.ee-timebar > trough { min-height: 4px; border-radius: 99px; }
 progressbar.ee-timebar > trough > progress { min-height: 4px; border-radius: 99px;
                                              background-color: #22c55e; }
@@ -363,6 +364,15 @@ class Page:
         box.append(_label("Loading EasyEnv", "dim-label", xalign=0.5))
         return box
 
+    @staticmethod
+    def _step(number):
+        """A step's number in a round badge, centred in its row (a row's
+        prefix is stretched to the row's height otherwise)."""
+        badge = _label(number, "ee-step", xalign=0.5)
+        badge.set_valign(Gtk.Align.CENTER)
+        badge.set_halign(Gtk.Align.CENTER)
+        return badge
+
     def _build_gate(self):
         """Signing in: the mark, one line on what this is, the two steps
         (copy the token from the dashboard, paste it here) and Sign in."""
@@ -387,7 +397,7 @@ class Page:
         steps.set_margin_top(12)
         step1 = Adw.ActionRow(title="Copy your token",
                               subtitle="From the dashboard's Integration page")
-        step1.add_prefix(_label("1", "ee-step", xalign=0.5))
+        step1.add_prefix(self._step("1"))
         open_btn = Gtk.Button()
         open_btn.set_child(Adw.ButtonContent(icon_name="external-link-symbolic",
                                              label="Open dashboard"))
@@ -398,7 +408,7 @@ class Page:
         steps.add(step1)
 
         self._token_row = Adw.PasswordEntryRow(title="Paste it here")
-        self._token_row.add_prefix(_label("2", "ee-step", xalign=0.5))
+        self._token_row.add_prefix(self._step("2"))
         self._token_row.connect("entry-activated", lambda _r: self._sign_in())
         self._token_row.connect("changed", lambda _r: self._gate_error.set_visible(False))
         steps.add(self._token_row)
@@ -1044,6 +1054,7 @@ class Page:
         self._timers = []
         if self.rail:
             self._render_rail_list(views, counts)
+        self._logo_sizes = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
         for title, members in model.groups(views):
             self._groups.append(self._group(title, members))
 
@@ -1095,8 +1106,13 @@ class Page:
         box.set_margin_start(14)
         box.set_margin_end(8)
 
+        # As wide as the widest row's logos (one size group for the list),
+        # so the titles line up without a gap kept for logos nobody has.
         logos = self._logo_row(v)
-        logos.set_size_request(ROW_LOGOS * 27 + 20, -1)
+        logos.set_halign(Gtk.Align.START)
+        sizes = getattr(self, "_logo_sizes", None)
+        if sizes is not None:
+            sizes.add_widget(logos)
         box.append(logos)
 
         text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)

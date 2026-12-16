@@ -189,8 +189,8 @@ class MachineEditor:
         locked_change.add_css_class("flat")
         locked_change.set_sensitive(False)
         self.size_locked.append(locked_change)
+        # Not suggested: Create and start is this dialog's one main action.
         upgrade = Gtk.Button(label="Upgrade account")
-        upgrade.add_css_class("suggested-action")
         upgrade.set_tooltip_text("Machine sizes are fixed on this account's plan")
         upgrade.connect("clicked", lambda _b: self.page.open_upgrade())
         self.size_locked.append(upgrade)

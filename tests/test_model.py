@@ -448,11 +448,11 @@ def test_the_upgrade_link_is_the_dashboards_plans_page():
 
 # --- the overview's sections, the time bar, the default length --------------
 
-def test_the_overview_groups_running_waiting_and_failed_and_skips_empty_ones():
+def test_the_overview_groups_running_starting_waiting_and_failed_and_skips_empty_ones():
     views = model.visible([model.workspace_view(w, now=NOW) for w in (
         ws("f", "failed"), ws("n", "not_started"), ws("s", "in_progress"), ws("r", "active"))])
     assert [(t, [v["uuid"] for v in vs]) for t, vs in model.groups(views)] == [
-        ("Running", ["r"]), ("Not running", ["s", "n"]), ("Failed", ["f"])]
+        ("Running", ["r"]), ("Starting", ["s"]), ("Not running", ["n"]), ("Failed", ["f"])]
     assert model.groups([]) == []
 
 

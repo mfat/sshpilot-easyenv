@@ -483,7 +483,8 @@ def ends_at(view, now):
 #: their own section only when the filter lists them.
 GROUPS = (
     ("Running", (RUNNING,)),
-    ("Not running", (STARTING, NOT_STARTED)),
+    ("Starting", (STARTING,)),
+    ("Not running", (NOT_STARTED,)),
     ("Failed", (FAILED,)),
     ("Ended", (ENDED,)),
 )
