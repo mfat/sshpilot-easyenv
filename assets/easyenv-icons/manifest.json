@@ -1,0 +1,1967 @@
+{
+ "https://dashboard.easyenv.io/images/logos/logo-dark.png": {
+  "file": "site/dashboard-logo-dark.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://dashboard.easyenv.io/images/logos/logo-light.png": {
+  "file": "site/dashboard-logo-light.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://dashboard.easyenv.io/images/stacks/airflow.svg": {
+  "file": "stacks/airflow.svg",
+  "kind": "stacks",
+  "name": "airflow"
+ },
+ "https://dashboard.easyenv.io/images/stacks/ansible.svg": {
+  "file": "stacks/ansible.svg",
+  "kind": "stacks",
+  "name": "ansible"
+ },
+ "https://dashboard.easyenv.io/images/stacks/apache.svg": {
+  "file": "stacks/apache.svg",
+  "kind": "stacks",
+  "name": "apache"
+ },
+ "https://dashboard.easyenv.io/images/stacks/argocd.svg": {
+  "file": "stacks/argocd.svg",
+  "kind": "stacks",
+  "name": "argocd"
+ },
+ "https://dashboard.easyenv.io/images/stacks/bash.svg": {
+  "file": "stacks/bash.svg",
+  "kind": "stacks",
+  "name": "bash"
+ },
+ "https://dashboard.easyenv.io/images/stacks/caddy.svg": {
+  "file": "stacks/caddy.svg",
+  "kind": "stacks",
+  "name": "caddy"
+ },
+ "https://dashboard.easyenv.io/images/stacks/calico.svg": {
+  "file": "stacks/calico.svg",
+  "kind": "stacks",
+  "name": "calico"
+ },
+ "https://dashboard.easyenv.io/images/stacks/cert-manager.svg": {
+  "file": "stacks/cert-manager.svg",
+  "kind": "stacks",
+  "name": "cert-manager"
+ },
+ "https://dashboard.easyenv.io/images/stacks/chromium.svg": {
+  "file": "stacks/chromium.svg",
+  "kind": "stacks",
+  "name": "chromium"
+ },
+ "https://dashboard.easyenv.io/images/stacks/cilium.svg": {
+  "file": "stacks/cilium.svg",
+  "kind": "stacks",
+  "name": "cilium"
+ },
+ "https://dashboard.easyenv.io/images/stacks/claude.svg": {
+  "file": "stacks/claude.svg",
+  "kind": "stacks",
+  "name": "claude"
+ },
+ "https://dashboard.easyenv.io/images/stacks/cloudbeaver.svg": {
+  "file": "stacks/cloudbeaver.svg",
+  "kind": "stacks",
+  "name": "cloudbeaver"
+ },
+ "https://dashboard.easyenv.io/images/stacks/cpp.svg": {
+  "file": "stacks/cpp.svg",
+  "kind": "stacks",
+  "name": "cpp"
+ },
+ "https://dashboard.easyenv.io/images/stacks/custom-commands.svg": {
+  "file": "stacks/custom-commands.svg",
+  "kind": "stacks",
+  "name": "custom-commands"
+ },
+ "https://dashboard.easyenv.io/images/stacks/custom-ports.svg": {
+  "file": "stacks/custom-ports.svg",
+  "kind": "stacks",
+  "name": "custom-ports"
+ },
+ "https://dashboard.easyenv.io/images/stacks/desktop.svg": {
+  "file": "stacks/desktop.svg",
+  "kind": "stacks",
+  "name": "desktop"
+ },
+ "https://dashboard.easyenv.io/images/stacks/docker-build.svg": {
+  "file": "stacks/docker-build.svg",
+  "kind": "stacks",
+  "name": "docker-build"
+ },
+ "https://dashboard.easyenv.io/images/stacks/docker-compose.svg": {
+  "file": "stacks/docker-compose.svg",
+  "kind": "stacks",
+  "name": "docker-compose"
+ },
+ "https://dashboard.easyenv.io/images/stacks/docker-run.svg": {
+  "file": "stacks/docker-run.svg",
+  "kind": "stacks",
+  "name": "docker-run"
+ },
+ "https://dashboard.easyenv.io/images/stacks/docker.svg": {
+  "file": "stacks/docker.svg",
+  "kind": "stacks",
+  "name": "docker"
+ },
+ "https://dashboard.easyenv.io/images/stacks/fluxcd.svg": {
+  "file": "stacks/fluxcd.svg",
+  "kind": "stacks",
+  "name": "fluxcd"
+ },
+ "https://dashboard.easyenv.io/images/stacks/git.svg": {
+  "file": "stacks/git.svg",
+  "kind": "stacks",
+  "name": "git"
+ },
+ "https://dashboard.easyenv.io/images/stacks/gitea.svg": {
+  "file": "stacks/gitea.svg",
+  "kind": "stacks",
+  "name": "gitea"
+ },
+ "https://dashboard.easyenv.io/images/stacks/gitlab.svg": {
+  "file": "stacks/gitlab.svg",
+  "kind": "stacks",
+  "name": "gitlab"
+ },
+ "https://dashboard.easyenv.io/images/stacks/golang.svg": {
+  "file": "stacks/golang.svg",
+  "kind": "stacks",
+  "name": "golang"
+ },
+ "https://dashboard.easyenv.io/images/stacks/gradle.svg": {
+  "file": "stacks/gradle.svg",
+  "kind": "stacks",
+  "name": "gradle"
+ },
+ "https://dashboard.easyenv.io/images/stacks/grafana.svg": {
+  "file": "stacks/grafana.svg",
+  "kind": "stacks",
+  "name": "grafana"
+ },
+ "https://dashboard.easyenv.io/images/stacks/haproxy.svg": {
+  "file": "stacks/haproxy.svg",
+  "kind": "stacks",
+  "name": "haproxy"
+ },
+ "https://dashboard.easyenv.io/images/stacks/harbor.svg": {
+  "file": "stacks/harbor.svg",
+  "kind": "stacks",
+  "name": "harbor"
+ },
+ "https://dashboard.easyenv.io/images/stacks/headlamp.svg": {
+  "file": "stacks/headlamp.svg",
+  "kind": "stacks",
+  "name": "headlamp"
+ },
+ "https://dashboard.easyenv.io/images/stacks/helm.svg": {
+  "file": "stacks/helm.svg",
+  "kind": "stacks",
+  "name": "helm"
+ },
+ "https://dashboard.easyenv.io/images/stacks/istio-ingress-gateway.svg": {
+  "file": "stacks/istio-ingress-gateway.svg",
+  "kind": "stacks",
+  "name": "istio-ingress-gateway"
+ },
+ "https://dashboard.easyenv.io/images/stacks/java.svg": {
+  "file": "stacks/java.svg",
+  "kind": "stacks",
+  "name": "java"
+ },
+ "https://dashboard.easyenv.io/images/stacks/jenkins.svg": {
+  "file": "stacks/jenkins.svg",
+  "kind": "stacks",
+  "name": "jenkins"
+ },
+ "https://dashboard.easyenv.io/images/stacks/k3s.svg": {
+  "file": "stacks/k3s.svg",
+  "kind": "stacks",
+  "name": "k3s"
+ },
+ "https://dashboard.easyenv.io/images/stacks/k9s.svg": {
+  "file": "stacks/k9s.svg",
+  "kind": "stacks",
+  "name": "k9s"
+ },
+ "https://dashboard.easyenv.io/images/stacks/kind.svg": {
+  "file": "stacks/kind.svg",
+  "kind": "stacks",
+  "name": "kind"
+ },
+ "https://dashboard.easyenv.io/images/stacks/kotlin.svg": {
+  "file": "stacks/kotlin.svg",
+  "kind": "stacks",
+  "name": "kotlin"
+ },
+ "https://dashboard.easyenv.io/images/stacks/kubernetes-gateway-api.svg": {
+  "file": "stacks/kubernetes-gateway-api.svg",
+  "kind": "stacks",
+  "name": "kubernetes-gateway-api"
+ },
+ "https://dashboard.easyenv.io/images/stacks/kustomize.svg": {
+  "file": "stacks/kustomize.svg",
+  "kind": "stacks",
+  "name": "kustomize"
+ },
+ "https://dashboard.easyenv.io/images/stacks/kwok.svg": {
+  "file": "stacks/kwok.svg",
+  "kind": "stacks",
+  "name": "kwok"
+ },
+ "https://dashboard.easyenv.io/images/stacks/localstack.svg": {
+  "file": "stacks/localstack.svg",
+  "kind": "stacks",
+  "name": "localstack"
+ },
+ "https://dashboard.easyenv.io/images/stacks/longhorn.svg": {
+  "file": "stacks/longhorn.svg",
+  "kind": "stacks",
+  "name": "longhorn"
+ },
+ "https://dashboard.easyenv.io/images/stacks/metabase.svg": {
+  "file": "stacks/metabase.svg",
+  "kind": "stacks",
+  "name": "metabase"
+ },
+ "https://dashboard.easyenv.io/images/stacks/minio.svg": {
+  "file": "stacks/minio.svg",
+  "kind": "stacks",
+  "name": "minio"
+ },
+ "https://dashboard.easyenv.io/images/stacks/mongodb.svg": {
+  "file": "stacks/mongodb.svg",
+  "kind": "stacks",
+  "name": "mongodb"
+ },
+ "https://dashboard.easyenv.io/images/stacks/mysql.svg": {
+  "file": "stacks/mysql.svg",
+  "kind": "stacks",
+  "name": "mysql"
+ },
+ "https://dashboard.easyenv.io/images/stacks/n8n.svg": {
+  "file": "stacks/n8n.svg",
+  "kind": "stacks",
+  "name": "n8n"
+ },
+ "https://dashboard.easyenv.io/images/stacks/nexus.svg": {
+  "file": "stacks/nexus.svg",
+  "kind": "stacks",
+  "name": "nexus"
+ },
+ "https://dashboard.easyenv.io/images/stacks/nginx.svg": {
+  "file": "stacks/nginx-1.svg",
+  "kind": "stacks",
+  "name": "nginx"
+ },
+ "https://dashboard.easyenv.io/images/stacks/nodejs.svg": {
+  "file": "stacks/nodejs.svg",
+  "kind": "stacks",
+  "name": "nodejs"
+ },
+ "https://dashboard.easyenv.io/images/stacks/ollama.svg": {
+  "file": "stacks/ollama.svg",
+  "kind": "stacks",
+  "name": "ollama"
+ },
+ "https://dashboard.easyenv.io/images/stacks/openwebui.svg": {
+  "file": "stacks/openwebui.svg",
+  "kind": "stacks",
+  "name": "openwebui"
+ },
+ "https://dashboard.easyenv.io/images/stacks/pgadmin.svg": {
+  "file": "stacks/pgadmin.svg",
+  "kind": "stacks",
+  "name": "pgadmin"
+ },
+ "https://dashboard.easyenv.io/images/stacks/pgdog.svg": {
+  "file": "stacks/pgdog.svg",
+  "kind": "stacks",
+  "name": "pgdog"
+ },
+ "https://dashboard.easyenv.io/images/stacks/php.svg": {
+  "file": "stacks/php.svg",
+  "kind": "stacks",
+  "name": "php"
+ },
+ "https://dashboard.easyenv.io/images/stacks/playwright.svg": {
+  "file": "stacks/playwright.svg",
+  "kind": "stacks",
+  "name": "playwright"
+ },
+ "https://dashboard.easyenv.io/images/stacks/podinfo.svg": {
+  "file": "stacks/podinfo.svg",
+  "kind": "stacks",
+  "name": "podinfo"
+ },
+ "https://dashboard.easyenv.io/images/stacks/podman.svg": {
+  "file": "stacks/podman.svg",
+  "kind": "stacks",
+  "name": "podman"
+ },
+ "https://dashboard.easyenv.io/images/stacks/portainer.svg": {
+  "file": "stacks/portainer.svg",
+  "kind": "stacks",
+  "name": "portainer"
+ },
+ "https://dashboard.easyenv.io/images/stacks/postgresql.svg": {
+  "file": "stacks/postgresql.svg",
+  "kind": "stacks",
+  "name": "postgresql"
+ },
+ "https://dashboard.easyenv.io/images/stacks/prometheus-grafana.svg": {
+  "file": "stacks/prometheus-grafana.svg",
+  "kind": "stacks",
+  "name": "prometheus-grafana"
+ },
+ "https://dashboard.easyenv.io/images/stacks/prometheus.svg": {
+  "file": "stacks/prometheus.svg",
+  "kind": "stacks",
+  "name": "prometheus"
+ },
+ "https://dashboard.easyenv.io/images/stacks/proxmox.svg": {
+  "file": "stacks/proxmox.svg",
+  "kind": "stacks",
+  "name": "proxmox"
+ },
+ "https://dashboard.easyenv.io/images/stacks/python.svg": {
+  "file": "stacks/python.svg",
+  "kind": "stacks",
+  "name": "python"
+ },
+ "https://dashboard.easyenv.io/images/stacks/redis.svg": {
+  "file": "stacks/redis.svg",
+  "kind": "stacks",
+  "name": "redis"
+ },
+ "https://dashboard.easyenv.io/images/stacks/ruby.svg": {
+  "file": "stacks/ruby.svg",
+  "kind": "stacks",
+  "name": "ruby"
+ },
+ "https://dashboard.easyenv.io/images/stacks/rust.svg": {
+  "file": "stacks/rust.svg",
+  "kind": "stacks",
+  "name": "rust"
+ },
+ "https://dashboard.easyenv.io/images/stacks/stackport.svg": {
+  "file": "stacks/stackport.svg",
+  "kind": "stacks",
+  "name": "stackport"
+ },
+ "https://dashboard.easyenv.io/images/stacks/terraform.svg": {
+  "file": "stacks/terraform.svg",
+  "kind": "stacks",
+  "name": "terraform"
+ },
+ "https://dashboard.easyenv.io/images/stacks/traefik.svg": {
+  "file": "stacks/traefik.svg",
+  "kind": "stacks",
+  "name": "traefik"
+ },
+ "https://dashboard.easyenv.io/images/stacks/typescript.svg": {
+  "file": "stacks/typescript.svg",
+  "kind": "stacks",
+  "name": "typescript"
+ },
+ "https://dashboard.easyenv.io/images/stacks/vscode.svg": {
+  "file": "stacks/vscode.svg",
+  "kind": "stacks",
+  "name": "vscode"
+ },
+ "https://dashboard.easyenv.io/images/stacks/wordpress.svg": {
+  "file": "stacks/wordpress.svg",
+  "kind": "stacks",
+  "name": "wordpress"
+ },
+ "https://dashboard.easyenv.io/images/stacks/zsh.svg": {
+  "file": "stacks/zsh.svg",
+  "kind": "stacks",
+  "name": "zsh"
+ },
+ "https://easyenv.io/home/a/06c8f90f259c6cf1.svg": {
+  "file": "site/easyenv-06c8f90f259c6cf1.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/0eaf9495617a4281.svg": {
+  "file": "site/easyenv-0eaf9495617a4281.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/14a1150aa8411448.svg": {
+  "file": "site/easyenv-14a1150aa8411448.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/199799ba6a1aa5ee.svg": {
+  "file": "site/easyenv-199799ba6a1aa5ee.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/205f0012b747cb0c.svg": {
+  "file": "site/easyenv-205f0012b747cb0c.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/36afb38d3ff8cc7e.svg": {
+  "file": "site/easyenv-36afb38d3ff8cc7e.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/3b6041d02fd1b616.png": {
+  "file": "site/easyenv-3b6041d02fd1b616.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/434dbe2abe0f18da.svg": {
+  "file": "site/easyenv-434dbe2abe0f18da.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/4fb5af9c85ca2466.svg": {
+  "file": "site/easyenv-4fb5af9c85ca2466.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/5a90b68a51df1dc2.png": {
+  "file": "site/easyenv-5a90b68a51df1dc2.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/5aa959aca395c45a.svg": {
+  "file": "site/easyenv-5aa959aca395c45a.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/639a2d38dd776209.svg": {
+  "file": "site/easyenv-639a2d38dd776209.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/63d7c8bfa63854c7.png": {
+  "file": "site/easyenv-63d7c8bfa63854c7.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/6e318caf2d49685f.svg": {
+  "file": "site/easyenv-6e318caf2d49685f.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/802335af1ddb4e13.svg": {
+  "file": "site/easyenv-802335af1ddb4e13.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/98964d3108cfc56d.svg": {
+  "file": "site/easyenv-98964d3108cfc56d.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/9d27c66b6b5f0ba8.png": {
+  "file": "site/easyenv-9d27c66b6b5f0ba8.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/a3101f3047a119aa.svg": {
+  "file": "site/easyenv-a3101f3047a119aa.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/aac3e52f4ba6616a.svg": {
+  "file": "site/easyenv-aac3e52f4ba6616a.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/b3a782734518ba56.svg": {
+  "file": "site/easyenv-b3a782734518ba56.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/b7d12c950b58a94c.svg": {
+  "file": "site/easyenv-b7d12c950b58a94c.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/b8fee8208c6475cb.svg": {
+  "file": "site/easyenv-b8fee8208c6475cb.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/c18d3c7eba92147c.svg": {
+  "file": "site/easyenv-c18d3c7eba92147c.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/cd503ad510e16ff2.svg": {
+  "file": "site/easyenv-cd503ad510e16ff2.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/cf0cbd6cbe2a7a19.svg": {
+  "file": "site/easyenv-cf0cbd6cbe2a7a19.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/d4366130584b1027.svg": {
+  "file": "site/easyenv-d4366130584b1027.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/d981f8137c405443.svg": {
+  "file": "site/easyenv-d981f8137c405443.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/ebfd2fab7976f83b.svg": {
+  "file": "site/easyenv-ebfd2fab7976f83b.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/home/a/f7e4163363c6019d.svg": {
+  "file": "site/easyenv-f7e4163363c6019d.svg",
+  "kind": "site",
+  "name": null
+ },
+ "https://easyenv.io/static/images/Logo-3.png": {
+  "file": "site/easyenv-Logo-3.png",
+  "kind": "site",
+  "name": null
+ },
+ "https://static.easyenv.io/recipe/base/debian_12/debian.svg": {
+  "file": "recipes/debian.svg",
+  "kind": "recipes",
+  "name": "Debian 12"
+ },
+ "https://static.easyenv.io/recipe/base/debian_13/debian.svg": {
+  "file": "recipes/debian.svg",
+  "kind": "recipes",
+  "name": "Debian 13"
+ },
+ "https://static.easyenv.io/recipe/base/rocky_10/rocky.svg": {
+  "file": "recipes/rocky.svg",
+  "kind": "recipes",
+  "name": "Rocky Linux 10"
+ },
+ "https://static.easyenv.io/recipe/base/rocky_9/rocky.svg": {
+  "file": "recipes/rocky.svg",
+  "kind": "recipes",
+  "name": "Rocky Linux 9"
+ },
+ "https://static.easyenv.io/recipe/base/ubuntu_22_04/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Ubuntu 22.04 LTS"
+ },
+ "https://static.easyenv.io/recipe/base/ubuntu_24_04/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Ubuntu 24.04 LTS"
+ },
+ "https://static.easyenv.io/recipe/base/ubuntu_26_04/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "PostgreSQL"
+ },
+ "https://static.easyenv.io/recipe/base/ubuntu_26_04_warm/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Ubuntu 26.04 LTS (warm pool)"
+ },
+ "https://static.easyenv.io/recipe/challenge/ai_missing_order_500/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "AI: Rescue The Crashing Orders API"
+ },
+ "https://static.easyenv.io/recipe/challenge/ai_report_double_count/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "AI: Fix The Double-Counted Report"
+ },
+ "https://static.easyenv.io/recipe/challenge/ai_wrong_cart_total/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "AI: Fix The Wrong Cart Total"
+ },
+ "https://static.easyenv.io/recipe/challenge/ansible_handler_restart_loop/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible: The Restart That Won't Stop"
+ },
+ "https://static.easyenv.io/recipe/challenge/ansible_lineinfile_drift/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible: Tuned Settings Land Twice In The Config"
+ },
+ "https://static.easyenv.io/recipe/challenge/ansible_role_template_drift/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible: Rendered Config Still Has Unfilled Placeholders"
+ },
+ "https://static.easyenv.io/recipe/challenge/ansible_role_var_override/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible: group_vars Override Has No Effect On The Rendered Configs"
+ },
+ "https://static.easyenv.io/recipe/challenge/ansible_yaml_boolean_trap/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible: One User's Password Renders As `False`"
+ },
+ "https://static.easyenv.io/recipe/challenge/apache_modrewrite_redirect_loop/apache.svg": {
+  "file": "recipes/apache.svg",
+  "kind": "recipes",
+  "name": "Apache: Site Bounces Between Endless Redirects"
+ },
+ "https://static.easyenv.io/recipe/challenge/django_cache_leak/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django: Dashboard Shows Another User's Data"
+ },
+ "https://static.easyenv.io/recipe/challenge/django_middleware_chain/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django: Requests Not Reaching Views"
+ },
+ "https://static.easyenv.io/recipe/challenge/django_signal_double_email/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django: Each New User Gets Two Welcome Emails"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_container_immediate_exit/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Container Exits Right After Start"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_db_port_open_despite_firewall/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Postgres Answers On The Internet Although ufw Denies It"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_deploy_loses_jobs/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Every Deploy Loses The Invoice Being Charged"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_entrypoint_permission_denied/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Container Fails Before Running The App"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_key_leaked_in_registry/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: A Payment Key Was Found In Our Registry"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_npm_cache_busting/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Every Source Edit Reinstalls All npm Dependencies"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_postgres_no_volume/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Postgres Forgets Everything on Restart"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_python_app_crash/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Python App Exits With An Error"
+ },
+ "https://static.easyenv.io/recipe/challenge/docker_web_unreachable/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker: Web Container Is Up But curl Fails"
+ },
+ "https://static.easyenv.io/recipe/challenge/drf_celery_duplicates/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django REST: Background Job Runs Twice Per Request"
+ },
+ "https://static.easyenv.io/recipe/challenge/drf_invalid_pk/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django REST: A Bad ID Crashes The Endpoint"
+ },
+ "https://static.easyenv.io/recipe/challenge/drf_nested_n_plus_one/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django REST: Listing Posts Is Unexpectedly Slow"
+ },
+ "https://static.easyenv.io/recipe/challenge/drf_queryset_override/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Django REST: Completed Orders Can Still Be Edited"
+ },
+ "https://static.easyenv.io/recipe/challenge/fde_crm_contact_sync/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Customer Integration: The CRM Sync Misses Most Contacts"
+ },
+ "https://static.easyenv.io/recipe/challenge/fde_customer_portal_502/boxes/app/postgresql.svg": {
+  "file": "recipes/postgresql.svg",
+  "kind": "recipes",
+  "name": "Customer Portal: Down Since Last Night's Change"
+ },
+ "https://static.easyenv.io/recipe/challenge/fde_customer_portal_502/boxes/gateway/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Customer Portal: Down Since Last Night's Change"
+ },
+ "https://static.easyenv.io/recipe/challenge/git_detached_head_recover/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Git: Commits Stranded On A Detached HEAD"
+ },
+ "https://static.easyenv.io/recipe/challenge/git_lost_commits_reflog/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Git: Commits Disappeared From The Branch"
+ },
+ "https://static.easyenv.io/recipe/challenge/git_unfinished_merge/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Git: Repository Is Stuck Mid-Merge"
+ },
+ "https://static.easyenv.io/recipe/challenge/gitlab_artifacts_lost_between_stages/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab CI: A Later Stage Cannot Find The Build"
+ },
+ "https://static.easyenv.io/recipe/challenge/gitlab_ci_pipeline_refactor/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab CI: Pipeline Broken After A Config Clean-Up"
+ },
+ "https://static.easyenv.io/recipe/challenge/gitlab_deploy_rules_wrong_env/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab CI: Merges Are Landing In Production"
+ },
+ "https://static.easyenv.io/recipe/challenge/gitlab_protected_release_publish/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab CI: A Patch Release That Will Not Publish"
+ },
+ "https://static.easyenv.io/recipe/challenge/gitlab_runner_jobs_stuck/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab CI: A New Project's Jobs Never Start"
+ },
+ "https://static.easyenv.io/recipe/challenge/go_data_race_counter/golang.svg": {
+  "file": "recipes/golang.svg",
+  "kind": "recipes",
+  "name": "Go: Nightly Event Tally Comes Up Short"
+ },
+ "https://static.easyenv.io/recipe/challenge/go_goroutine_leak/golang.svg": {
+  "file": "recipes/golang.svg",
+  "kind": "recipes",
+  "name": "Go: HTTP Server Memory Grows On Every Request"
+ },
+ "https://static.easyenv.io/recipe/challenge/go_nil_map_panic/golang.svg": {
+  "file": "recipes/golang.svg",
+  "kind": "recipes",
+  "name": "Go: Word Counter Panics On Every Run"
+ },
+ "https://static.easyenv.io/recipe/challenge/haproxy_misconfigured_load_balancer/haproxy.svg": {
+  "file": "recipes/haproxy.svg",
+  "kind": "recipes",
+  "name": "HAProxy: Half Of Requests Return Errors"
+ },
+ "https://static.easyenv.io/recipe/challenge/java_concurrenthashmap_race/java.svg": {
+  "file": "recipes/java.svg",
+  "kind": "recipes",
+  "name": "Java: Merchant Totals Come Out Low"
+ },
+ "https://static.easyenv.io/recipe/challenge/java_integer_equality/java.svg": {
+  "file": "recipes/java.svg",
+  "kind": "recipes",
+  "name": "Java: Paid Orders Flagged As Mismatched"
+ },
+ "https://static.easyenv.io/recipe/challenge/java_oom_heap_dump/java.svg": {
+  "file": "recipes/java.svg",
+  "kind": "recipes",
+  "name": "Java: Batch Job Crashes With OutOfMemoryError"
+ },
+ "https://static.easyenv.io/recipe/challenge/jenkins_agent_label_waits/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins: The Nightly Build Never Starts"
+ },
+ "https://static.easyenv.io/recipe/challenge/jenkins_credentials_binding_leak/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins: The Report Upload Stopped Working"
+ },
+ "https://static.easyenv.io/recipe/challenge/jenkins_jenkinsfile_broken_stage/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins: Every Build Fails Since The Jenkinsfile Clean-Up"
+ },
+ "https://static.easyenv.io/recipe/challenge/jenkins_shared_library_version/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins: A Shared Library Step That Does Not Exist"
+ },
+ "https://static.easyenv.io/recipe/challenge/jenkins_wrong_artifact_deployed/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins: A Green Deploy That Ships Nothing New"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_corp_names_dont_resolve/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Billing Cannot Resolve The Company's Internal Names"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_image_pull_error/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Pod Never Becomes Ready"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_inventory_empty_after_cleanup/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: The Inventory Came Back Empty After A Manifest Clean-Up"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_netpol_blocked_traffic/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Frontend Cannot Reach Backend Redis"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_pod_restart_loop/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Pod Keeps Restarting"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_pod_unschedulable/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Pods Stuck In Pending"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_rbac_ci_forbidden/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: CI Cannot Deploy And The Exporter Gets 403 Since The RBAC Clean-Up"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_renderer_oomkilled/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: OOMKilled With No Memory Limit In The Manifest"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_service_connection_failure/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Service Returns Connection Refused"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_service_discovery_failure/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: App Cannot Reach The Database Service"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_shop_ingress_broken/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: The Shop's Ingress Answers 404 After The Move"
+ },
+ "https://static.easyenv.io/recipe/challenge/k8s_silent_service/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "K8s: Service Has No Backing Pods"
+ },
+ "https://static.easyenv.io/recipe/challenge/kubeadm_apiserver_down_after_audit/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes: The API Server Went Down When Audit Logging Was Turned On"
+ },
+ "https://static.easyenv.io/recipe/challenge/kubeadm_ci_gets_x509_error/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes: CI Gets An x509 Error Through The New API Endpoint"
+ },
+ "https://static.easyenv.io/recipe/challenge/kubeadm_node_notready_after_swap/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes: The Node Is NotReady Since Swap Was Added"
+ },
+ "https://static.easyenv.io/recipe/challenge/kubeadm_payments_namespace_deleted/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes: Restore A Deleted Namespace From etcd, When The Backups Lie"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_app_subnet_no_internet/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The App Servers Lost The Internet When The Gateway Was Replaced"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_apt_broken_repository/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: apt-get update Fails On Several Sources"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_cron_silent_failure/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The Cron Job That Never Produces Output"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_data_disk_after_upgrade/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The Root Disk Fills Up Since Last Night's Upgrade"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_disk_full_after_cleanup/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The Log Volume Is Still Full After The Cleanup"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_etc_hosts_shadowing/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: App Cannot Reach `redis` Even Though The Service Is Up"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_exposed_admin_ports/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: A Security Scan Found The Admin Panel Open To The Internet"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_port_already_in_use/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The API Says Its Port Is In Use, And Nothing Is Using It"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_shipper_wont_start/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The Log Shipper Only Says \"Initialization Failed\""
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_sudo_asks_for_password/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: sudo Asks For A Password It Never Needed"
+ },
+ "https://static.easyenv.io/recipe/challenge/linux_worker_vanishes/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Linux: The Ingest Worker Keeps Disappearing"
+ },
+ "https://static.easyenv.io/recipe/challenge/mysql_missing_environment_variable/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "MySQL: Container Exits Right After Start"
+ },
+ "https://static.easyenv.io/recipe/challenge/mysql_missing_unique_email/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "MySQL: Duplicate Signups Keep Appearing"
+ },
+ "https://static.easyenv.io/recipe/challenge/mysql_orders_n_plus_one/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "MySQL: The /orders Endpoint Storms the Database"
+ },
+ "https://static.easyenv.io/recipe/challenge/mysql_slow_report_index/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "MySQL: Report Query Scans The Whole Table"
+ },
+ "https://static.easyenv.io/recipe/challenge/nextjs_add_to_cart_unresponsive/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Next.js: Add to Cart Button Does Nothing"
+ },
+ "https://static.easyenv.io/recipe/challenge/nextjs_dynamic_route_404/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Next.js: Product Links Return 404"
+ },
+ "https://static.easyenv.io/recipe/challenge/nextjs_filters_lose_back_button/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Next.js: Filters Do Not Sync With Browser Back"
+ },
+ "https://static.easyenv.io/recipe/challenge/nextjs_hydration_mismatch/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Next.js: Home Page Logs a Console Warning"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_accessibility_failure/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx: Site Unreachable From Outside The Box"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_forbidden_403/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx: 403 Forbidden On A Static Page"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_missing_x_forwarded_for/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx: Backend Sees Every Request as 127.0.0.1"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_not_found/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx: 404 On A Page That Exists On Disk"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_upstream_unreachable/boxes/api/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Nginx: 502 Because The Backend Lives On Another Box"
+ },
+ "https://static.easyenv.io/recipe/challenge/nginx_upstream_unreachable/boxes/proxy/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx: 502 Because The Backend Lives On Another Box"
+ },
+ "https://static.easyenv.io/recipe/challenge/node_missing_await/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Node.js: Greeting Shows An Undefined Name"
+ },
+ "https://static.easyenv.io/recipe/challenge/node_missing_order_500/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Node.js: Missing Order Crashes The API"
+ },
+ "https://static.easyenv.io/recipe/challenge/node_string_concat_total/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Node.js: Cart Total Comes Out Wrong"
+ },
+ "https://static.easyenv.io/recipe/challenge/puppet_app_restart_every_run/puppet.svg": {
+  "file": "recipes/puppet.svg",
+  "kind": "recipes",
+  "name": "Puppet: The Orders App Restarts Every Few Minutes"
+ },
+ "https://static.easyenv.io/recipe/challenge/puppet_server_rename_cert/puppet.svg": {
+  "file": "recipes/puppet.svg",
+  "kind": "recipes",
+  "name": "Puppet: This Node Stopped Getting Its Catalog After The Server Rename"
+ },
+ "https://static.easyenv.io/recipe/challenge/puppet_status_page_first_run/puppet.svg": {
+  "file": "recipes/puppet.svg",
+  "kind": "recipes",
+  "name": "Puppet: New Nodes Never Get Their Status Page"
+ },
+ "https://static.easyenv.io/recipe/challenge/python_extract_extension/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Python: Upload Report Crashes And Miscounts File Types"
+ },
+ "https://static.easyenv.io/recipe/challenge/python_password_validation_bug/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Python: Validator Accepts Weak Passwords And Rejects Strong Ones"
+ },
+ "https://static.easyenv.io/recipe/challenge/python_persistent_state_bug/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Python: Metric Labels Keep Growing On Each Call"
+ },
+ "https://static.easyenv.io/recipe/challenge/python_unexpected_condition_behavior/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Python: Health Board Says Every Service Is Down"
+ },
+ "https://static.easyenv.io/recipe/challenge/react_cart_display_lag/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "React: Cart Display One Step Behind"
+ },
+ "https://static.easyenv.io/recipe/challenge/react_form_shadow_state/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "React: Form Changes Not Being Saved"
+ },
+ "https://static.easyenv.io/recipe/challenge/react_stale_search_results/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "React: Search Results Show Wrong Query"
+ },
+ "https://static.easyenv.io/recipe/challenge/ruby_lambda_vs_proc_return/ruby.svg": {
+  "file": "recipes/ruby.svg",
+  "kind": "recipes",
+  "name": "Ruby: Nightly Export Prints Nothing"
+ },
+ "https://static.easyenv.io/recipe/challenge/ruby_method_missing_pitfall/ruby.svg": {
+  "file": "recipes/ruby.svg",
+  "kind": "recipes",
+  "name": "Ruby: respond_to? Returns False For Methods That Work"
+ },
+ "https://static.easyenv.io/recipe/challenge/ruby_shared_hash_default/ruby.svg": {
+  "file": "recipes/ruby.svg",
+  "kind": "recipes",
+  "name": "Ruby: Log Summary Gives Every Level The Same Count"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_add_endpoint/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Add the Missing Endpoint"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_bank_reconciler/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Bank Reconciler"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_booking_slots/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Booking Slots"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_form_persist/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Build A Validated Signup"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_product_search/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Product Search"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_refactor_extend/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Add Filters Without Breaking The API"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_url_shortener/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: URL Shortener"
+ },
+ "https://static.easyenv.io/recipe/challenge/vibe_waitlist/ubuntu.svg": {
+  "file": "recipes/ubuntu.svg",
+  "kind": "recipes",
+  "name": "Vibe Coding: Waitlist Signup"
+ },
+ "https://static.easyenv.io/recipe/generic/airflow/airflow.svg": {
+  "file": "recipes/airflow.svg",
+  "kind": "recipes",
+  "name": "Apache Airflow"
+ },
+ "https://static.easyenv.io/recipe/generic/andriod_devenv/android.svg": {
+  "file": "recipes/android.svg",
+  "kind": "recipes",
+  "name": "Android Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/ansible_devenv/ansible.svg": {
+  "file": "recipes/ansible.svg",
+  "kind": "recipes",
+  "name": "Ansible Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/anythingllm/anythingllm.svg": {
+  "file": "recipes/anythingllm.svg",
+  "kind": "recipes",
+  "name": "AnythingLLM"
+ },
+ "https://static.easyenv.io/recipe/generic/apache/apache.svg": {
+  "file": "recipes/apache.svg",
+  "kind": "recipes",
+  "name": "Apache"
+ },
+ "https://static.easyenv.io/recipe/generic/aws_emulator/aws.svg": {
+  "file": "recipes/aws.svg",
+  "kind": "recipes",
+  "name": "AWS (AWS Emulator)"
+ },
+ "https://static.easyenv.io/recipe/generic/aws_emulator_terraform/aws.svg": {
+  "file": "recipes/aws.svg",
+  "kind": "recipes",
+  "name": "AWS Emulator + Terraform"
+ },
+ "https://static.easyenv.io/recipe/generic/caddy/caddy.svg": {
+  "file": "recipes/caddy.svg",
+  "kind": "recipes",
+  "name": "Caddy"
+ },
+ "https://static.easyenv.io/recipe/generic/chromium/chromium.svg": {
+  "file": "recipes/chromium.svg",
+  "kind": "recipes",
+  "name": "Chromium"
+ },
+ "https://static.easyenv.io/recipe/generic/clamav/clamav.svg": {
+  "file": "recipes/clamav.svg",
+  "kind": "recipes",
+  "name": "ClamAV"
+ },
+ "https://static.easyenv.io/recipe/generic/claude/claude.svg": {
+  "file": "recipes/claude.svg",
+  "kind": "recipes",
+  "name": "Claude Code"
+ },
+ "https://static.easyenv.io/recipe/generic/cloudbeaver/cloudbeaver.svg": {
+  "file": "recipes/cloudbeaver.svg",
+  "kind": "recipes",
+  "name": "CloudBeaver"
+ },
+ "https://static.easyenv.io/recipe/generic/docker/docker.svg": {
+  "file": "recipes/docker.svg",
+  "kind": "recipes",
+  "name": "Docker"
+ },
+ "https://static.easyenv.io/recipe/generic/gitea/gitea.svg": {
+  "file": "recipes/gitea.svg",
+  "kind": "recipes",
+  "name": "Gitea Server"
+ },
+ "https://static.easyenv.io/recipe/generic/gitlab/gitlab.svg": {
+  "file": "recipes/gitlab.svg",
+  "kind": "recipes",
+  "name": "GitLab"
+ },
+ "https://static.easyenv.io/recipe/generic/gitlab_ci/gitlab.svg": {
+  "file": "recipes/gitlab-2.svg",
+  "kind": "recipes",
+  "name": "GitLab with a runner"
+ },
+ "https://static.easyenv.io/recipe/generic/gitlab_runner/gitlab_runner.svg": {
+  "file": "recipes/gitlab_runner.svg",
+  "kind": "recipes",
+  "name": "GitLab Runner"
+ },
+ "https://static.easyenv.io/recipe/generic/gnome_flashback/gnome_flashback.svg": {
+  "file": "recipes/gnome_flashback.svg",
+  "kind": "recipes",
+  "name": "GNOME Flashback"
+ },
+ "https://static.easyenv.io/recipe/generic/golang_devenv/golang.svg": {
+  "file": "recipes/golang.svg",
+  "kind": "recipes",
+  "name": "Golang Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/gradle_devenv/gradle.svg": {
+  "file": "recipes/gradle.svg",
+  "kind": "recipes",
+  "name": "Gradle Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/grafana/grafana.svg": {
+  "file": "recipes/grafana.svg",
+  "kind": "recipes",
+  "name": "Grafana"
+ },
+ "https://static.easyenv.io/recipe/generic/haproxy/haproxy.svg": {
+  "file": "recipes/haproxy-1.svg",
+  "kind": "recipes",
+  "name": "HAProxy"
+ },
+ "https://static.easyenv.io/recipe/generic/harbor/harbor.svg": {
+  "file": "recipes/harbor.svg",
+  "kind": "recipes",
+  "name": "Harbor"
+ },
+ "https://static.easyenv.io/recipe/generic/i3wm/i3wm.svg": {
+  "file": "recipes/i3wm.svg",
+  "kind": "recipes",
+  "name": "i3wm"
+ },
+ "https://static.easyenv.io/recipe/generic/java_devenv/java.svg": {
+  "file": "recipes/java.svg",
+  "kind": "recipes",
+  "name": "Java Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/jenkins/jenkins.svg": {
+  "file": "recipes/jenkins.svg",
+  "kind": "recipes",
+  "name": "Jenkins"
+ },
+ "https://static.easyenv.io/recipe/generic/k3s/k3s.svg": {
+  "file": "recipes/k3s.svg",
+  "kind": "recipes",
+  "name": "K3s"
+ },
+ "https://static.easyenv.io/recipe/generic/k8s_cluster/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes Cluster"
+ },
+ "https://static.easyenv.io/recipe/generic/kind/kind.svg": {
+  "file": "recipes/kind.svg",
+  "kind": "recipes",
+  "name": "Kind"
+ },
+ "https://static.easyenv.io/recipe/generic/kubeadm/kubernetes.svg": {
+  "file": "recipes/kubernetes.svg",
+  "kind": "recipes",
+  "name": "Kubernetes (kubeadm)"
+ },
+ "https://static.easyenv.io/recipe/generic/kwok/kwok.svg": {
+  "file": "recipes/kwok.svg",
+  "kind": "recipes",
+  "name": "Kubernetes at scale (kwok)"
+ },
+ "https://static.easyenv.io/recipe/generic/localstack/aws.svg": {
+  "file": "recipes/aws.svg",
+  "kind": "recipes",
+  "name": "AWS (localStack)"
+ },
+ "https://static.easyenv.io/recipe/generic/loki/loki.svg": {
+  "file": "recipes/loki.svg",
+  "kind": "recipes",
+  "name": "Loki"
+ },
+ "https://static.easyenv.io/recipe/generic/macos_devenv/macos.svg": {
+  "file": "recipes/macos.svg",
+  "kind": "recipes",
+  "name": "macOS Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/metabase/metabase.svg": {
+  "file": "recipes/metabase.svg",
+  "kind": "recipes",
+  "name": "Metabase"
+ },
+ "https://static.easyenv.io/recipe/generic/mimir/mimir.svg": {
+  "file": "recipes/mimir.svg",
+  "kind": "recipes",
+  "name": "Mimir"
+ },
+ "https://static.easyenv.io/recipe/generic/minio/minio.svg": {
+  "file": "recipes/minio.svg",
+  "kind": "recipes",
+  "name": "MinIO"
+ },
+ "https://static.easyenv.io/recipe/generic/mongodb/mongodb.svg": {
+  "file": "recipes/mongodb.svg",
+  "kind": "recipes",
+  "name": "MongoDB"
+ },
+ "https://static.easyenv.io/recipe/generic/mysql/mysql.svg": {
+  "file": "recipes/mysql.svg",
+  "kind": "recipes",
+  "name": "MySQL"
+ },
+ "https://static.easyenv.io/recipe/generic/n8n/n8n.svg": {
+  "file": "recipes/n8n.svg",
+  "kind": "recipes",
+  "name": "n8n"
+ },
+ "https://static.easyenv.io/recipe/generic/nanobot/nanobot.svg": {
+  "file": "recipes/nanobot.svg",
+  "kind": "recipes",
+  "name": "Nanobot"
+ },
+ "https://static.easyenv.io/recipe/generic/nexus/nexus.svg": {
+  "file": "recipes/nexus.svg",
+  "kind": "recipes",
+  "name": "Nexus"
+ },
+ "https://static.easyenv.io/recipe/generic/nginx/nginx.svg": {
+  "file": "recipes/nginx.svg",
+  "kind": "recipes",
+  "name": "Nginx"
+ },
+ "https://static.easyenv.io/recipe/generic/nodejs_devenv/nodejs.svg": {
+  "file": "recipes/nodejs.svg",
+  "kind": "recipes",
+  "name": "Node.js Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_deepseek/deepseek.svg": {
+  "file": "recipes/deepseek.svg",
+  "kind": "recipes",
+  "name": "DeepSeek"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_gemma/gemma.svg": {
+  "file": "recipes/gemma.svg",
+  "kind": "recipes",
+  "name": "Gemma-3-1b"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_granite3_2/granite.svg": {
+  "file": "recipes/granite.svg",
+  "kind": "recipes",
+  "name": "Granite 3.2 8B"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_llama3.2/llama.svg": {
+  "file": "recipes/llama.svg",
+  "kind": "recipes",
+  "name": "Llama3.2"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_llama3_1_8b/llama.svg": {
+  "file": "recipes/llama-1.svg",
+  "kind": "recipes",
+  "name": "Long Context Llama3.1:8b"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_llama3_2_3b/llama.svg": {
+  "file": "recipes/llama.svg",
+  "kind": "recipes",
+  "name": "Llama 3.2 3B"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_qwen/qwen.svg": {
+  "file": "recipes/qwen.svg",
+  "kind": "recipes",
+  "name": "Qwen"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_qwen2_5/qwen2.5.svg": {
+  "file": "recipes/qwen2.5.svg",
+  "kind": "recipes",
+  "name": "Qwen 2.5 7B"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_qwen2_5_coder/qwen2.5-coder.svg": {
+  "file": "recipes/qwen2.5-coder.svg",
+  "kind": "recipes",
+  "name": "Qwen 2.5 Coder 7B"
+ },
+ "https://static.easyenv.io/recipe/generic/ollama_tinyllama/ollama.svg": {
+  "file": "recipes/ollama.svg",
+  "kind": "recipes",
+  "name": "Tinyllama"
+ },
+ "https://static.easyenv.io/recipe/generic/openclaw/openclaw.svg": {
+  "file": "recipes/openclaw.svg",
+  "kind": "recipes",
+  "name": "OpenClaw"
+ },
+ "https://static.easyenv.io/recipe/generic/opencode/opencode.svg": {
+  "file": "recipes/opencode.svg",
+  "kind": "recipes",
+  "name": "OpenCode"
+ },
+ "https://static.easyenv.io/recipe/generic/openfang/openfang.svg": {
+  "file": "recipes/openfang.svg",
+  "kind": "recipes",
+  "name": "OpenFang"
+ },
+ "https://static.easyenv.io/recipe/generic/openwebui/openwebui.svg": {
+  "file": "recipes/openwebui.svg",
+  "kind": "recipes",
+  "name": "OpenWebUI"
+ },
+ "https://static.easyenv.io/recipe/generic/pgadmin/pgadmin.svg": {
+  "file": "recipes/pgadmin.svg",
+  "kind": "recipes",
+  "name": "PgAdmin"
+ },
+ "https://static.easyenv.io/recipe/generic/php_devenv/php.svg": {
+  "file": "recipes/php.svg",
+  "kind": "recipes",
+  "name": "PHP Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/podman/podman.svg": {
+  "file": "recipes/podman.svg",
+  "kind": "recipes",
+  "name": "Podman"
+ },
+ "https://static.easyenv.io/recipe/generic/portainer/portainer.svg": {
+  "file": "recipes/portainer.svg",
+  "kind": "recipes",
+  "name": "Portainer"
+ },
+ "https://static.easyenv.io/recipe/generic/postgresql/postgresql.svg": {
+  "file": "recipes/postgresql.svg",
+  "kind": "recipes",
+  "name": "PostgreSQL"
+ },
+ "https://static.easyenv.io/recipe/generic/postgresql_cluster/postgresql.svg": {
+  "file": "recipes/postgresql.svg",
+  "kind": "recipes",
+  "name": "PostgreSQL Cluster"
+ },
+ "https://static.easyenv.io/recipe/generic/prometheus/prometheus.svg": {
+  "file": "recipes/prometheus.svg",
+  "kind": "recipes",
+  "name": "Prometheus"
+ },
+ "https://static.easyenv.io/recipe/generic/proxmox/proxmox.svg": {
+  "file": "recipes/proxmox.svg",
+  "kind": "recipes",
+  "name": "Proxmox"
+ },
+ "https://static.easyenv.io/recipe/generic/puppet/puppet.svg": {
+  "file": "recipes/puppet.svg",
+  "kind": "recipes",
+  "name": "Puppet"
+ },
+ "https://static.easyenv.io/recipe/generic/python_devenv/python.svg": {
+  "file": "recipes/python.svg",
+  "kind": "recipes",
+  "name": "Python Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/redis/redis.svg": {
+  "file": "recipes/redis.svg",
+  "kind": "recipes",
+  "name": "Redis"
+ },
+ "https://static.easyenv.io/recipe/generic/ruby_devenv/ruby.svg": {
+  "file": "recipes/ruby.svg",
+  "kind": "recipes",
+  "name": "Ruby Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/superagi/superagi.svg": {
+  "file": "recipes/superagi.svg",
+  "kind": "recipes",
+  "name": "SuperAGI"
+ },
+ "https://static.easyenv.io/recipe/generic/tempo/tempo.svg": {
+  "file": "recipes/tempo.svg",
+  "kind": "recipes",
+  "name": "Tempo"
+ },
+ "https://static.easyenv.io/recipe/generic/terraform_devenv/terraform.svg": {
+  "file": "recipes/terraform.svg",
+  "kind": "recipes",
+  "name": "Terraform Dev Env"
+ },
+ "https://static.easyenv.io/recipe/generic/vscode/vscode.svg": {
+  "file": "recipes/vscode.svg",
+  "kind": "recipes",
+  "name": "Visual Studio Code"
+ },
+ "https://static.easyenv.io/recipe/generic/wordpress/wordpress.svg": {
+  "file": "recipes/wordpress.svg",
+  "kind": "recipes",
+  "name": "Wordpress"
+ },
+ "https://static.easyenv.io/recipe/generic/xfce/xfce.svg": {
+  "file": "recipes/xfce.svg",
+  "kind": "recipes",
+  "name": "XFCE"
+ },
+ "https://static.easyenv.io/recipe/generic/zeroclaw/zeroclaw.svg": {
+  "file": "recipes/zeroclaw.svg",
+  "kind": "recipes",
+  "name": "ZeroClaw"
+ },
+ "https://static.easyenv.io/recipe/stack/airflow/airflow.svg": {
+  "file": "stacks/airflow.svg",
+  "kind": "stacks",
+  "name": "airflow"
+ },
+ "https://static.easyenv.io/recipe/stack/ansible/ansible.svg": {
+  "file": "stacks/ansible.svg",
+  "kind": "stacks",
+  "name": "ansible"
+ },
+ "https://static.easyenv.io/recipe/stack/apache/apache.svg": {
+  "file": "stacks/apache.svg",
+  "kind": "stacks",
+  "name": "apache"
+ },
+ "https://static.easyenv.io/recipe/stack/argocd/argocd.svg": {
+  "file": "stacks/argocd.svg",
+  "kind": "stacks",
+  "name": "argocd"
+ },
+ "https://static.easyenv.io/recipe/stack/aws_demo/aws.svg": {
+  "file": "stacks/aws.svg",
+  "kind": "stacks",
+  "name": "aws_demo"
+ },
+ "https://static.easyenv.io/recipe/stack/aws_emulator/aws.svg": {
+  "file": "stacks/aws.svg",
+  "kind": "stacks",
+  "name": "aws_emulator"
+ },
+ "https://static.easyenv.io/recipe/stack/bash/bash.svg": {
+  "file": "stacks/bash.svg",
+  "kind": "stacks",
+  "name": "bash"
+ },
+ "https://static.easyenv.io/recipe/stack/caddy/caddy.svg": {
+  "file": "stacks/caddy.svg",
+  "kind": "stacks",
+  "name": "caddy"
+ },
+ "https://static.easyenv.io/recipe/stack/calico/calico.svg": {
+  "file": "stacks/calico.svg",
+  "kind": "stacks",
+  "name": "calico"
+ },
+ "https://static.easyenv.io/recipe/stack/cert-manager/cert-manager.svg": {
+  "file": "stacks/cert-manager.svg",
+  "kind": "stacks",
+  "name": "cert-manager"
+ },
+ "https://static.easyenv.io/recipe/stack/chromium/chromium.svg": {
+  "file": "stacks/chromium.svg",
+  "kind": "stacks",
+  "name": "chromium"
+ },
+ "https://static.easyenv.io/recipe/stack/cilium/cilium.svg": {
+  "file": "stacks/cilium.svg",
+  "kind": "stacks",
+  "name": "cilium"
+ },
+ "https://static.easyenv.io/recipe/stack/claude/claude.svg": {
+  "file": "stacks/claude.svg",
+  "kind": "stacks",
+  "name": "claude"
+ },
+ "https://static.easyenv.io/recipe/stack/cloudbeaver/cloudbeaver.svg": {
+  "file": "stacks/cloudbeaver.svg",
+  "kind": "stacks",
+  "name": "cloudbeaver"
+ },
+ "https://static.easyenv.io/recipe/stack/cpp/cpp.svg": {
+  "file": "stacks/cpp.svg",
+  "kind": "stacks",
+  "name": "cpp"
+ },
+ "https://static.easyenv.io/recipe/stack/custom-commands/custom-commands.svg": {
+  "file": "stacks/custom-commands.svg",
+  "kind": "stacks",
+  "name": "custom-commands"
+ },
+ "https://static.easyenv.io/recipe/stack/custom-ports/custom-ports.svg": {
+  "file": "stacks/custom-ports.svg",
+  "kind": "stacks",
+  "name": "custom-ports"
+ },
+ "https://static.easyenv.io/recipe/stack/desktop/desktop.svg": {
+  "file": "stacks/desktop.svg",
+  "kind": "stacks",
+  "name": "desktop"
+ },
+ "https://static.easyenv.io/recipe/stack/docker-build/docker-build.svg": {
+  "file": "stacks/docker-build.svg",
+  "kind": "stacks",
+  "name": "docker-build"
+ },
+ "https://static.easyenv.io/recipe/stack/docker-compose/docker-compose.svg": {
+  "file": "stacks/docker-compose.svg",
+  "kind": "stacks",
+  "name": "docker-compose"
+ },
+ "https://static.easyenv.io/recipe/stack/docker-run/docker-run.svg": {
+  "file": "stacks/docker-run.svg",
+  "kind": "stacks",
+  "name": "docker-run"
+ },
+ "https://static.easyenv.io/recipe/stack/docker/docker.svg": {
+  "file": "stacks/docker.svg",
+  "kind": "stacks",
+  "name": "docker"
+ },
+ "https://static.easyenv.io/recipe/stack/fluxcd/fluxcd.svg": {
+  "file": "stacks/fluxcd.svg",
+  "kind": "stacks",
+  "name": "fluxcd"
+ },
+ "https://static.easyenv.io/recipe/stack/git/git.svg": {
+  "file": "stacks/git.svg",
+  "kind": "stacks",
+  "name": "git"
+ },
+ "https://static.easyenv.io/recipe/stack/gitea/gitea.svg": {
+  "file": "stacks/gitea.svg",
+  "kind": "stacks",
+  "name": "gitea"
+ },
+ "https://static.easyenv.io/recipe/stack/gitlab/gitlab.svg": {
+  "file": "stacks/gitlab.svg",
+  "kind": "stacks",
+  "name": "gitlab"
+ },
+ "https://static.easyenv.io/recipe/stack/gitlab_runner/gitlab_runner.svg": {
+  "file": "stacks/gitlab_runner.svg",
+  "kind": "stacks",
+  "name": "gitlab_runner"
+ },
+ "https://static.easyenv.io/recipe/stack/golang/golang.svg": {
+  "file": "stacks/golang.svg",
+  "kind": "stacks",
+  "name": "golang"
+ },
+ "https://static.easyenv.io/recipe/stack/gradle/gradle.svg": {
+  "file": "stacks/gradle.svg",
+  "kind": "stacks",
+  "name": "gradle"
+ },
+ "https://static.easyenv.io/recipe/stack/grafana/grafana.svg": {
+  "file": "stacks/grafana.svg",
+  "kind": "stacks",
+  "name": "grafana"
+ },
+ "https://static.easyenv.io/recipe/stack/grafana_alloy/grafana_alloy.svg": {
+  "file": "stacks/grafana_alloy.svg",
+  "kind": "stacks",
+  "name": "grafana_alloy"
+ },
+ "https://static.easyenv.io/recipe/stack/grafana_loki/grafana_loki.svg": {
+  "file": "stacks/grafana_loki.svg",
+  "kind": "stacks",
+  "name": "grafana_loki"
+ },
+ "https://static.easyenv.io/recipe/stack/grafana_mimir/grafana_mimir.svg": {
+  "file": "stacks/grafana_mimir.svg",
+  "kind": "stacks",
+  "name": "grafana_mimir"
+ },
+ "https://static.easyenv.io/recipe/stack/grafana_tempo/grafana_tempo.svg": {
+  "file": "stacks/grafana_tempo.svg",
+  "kind": "stacks",
+  "name": "grafana_tempo"
+ },
+ "https://static.easyenv.io/recipe/stack/haproxy/haproxy.svg": {
+  "file": "stacks/haproxy.svg",
+  "kind": "stacks",
+  "name": "haproxy"
+ },
+ "https://static.easyenv.io/recipe/stack/harbor/harbor.svg": {
+  "file": "stacks/harbor.svg",
+  "kind": "stacks",
+  "name": "harbor"
+ },
+ "https://static.easyenv.io/recipe/stack/harbor_broadcast/harbor_broadcast.svg": {
+  "file": "stacks/harbor_broadcast.svg",
+  "kind": "stacks",
+  "name": "harbor_broadcast"
+ },
+ "https://static.easyenv.io/recipe/stack/headlamp/headlamp.svg": {
+  "file": "stacks/headlamp.svg",
+  "kind": "stacks",
+  "name": "headlamp"
+ },
+ "https://static.easyenv.io/recipe/stack/helm/helm.svg": {
+  "file": "stacks/helm.svg",
+  "kind": "stacks",
+  "name": "helm"
+ },
+ "https://static.easyenv.io/recipe/stack/istio-ingress-gateway/istio-ingress-gateway.svg": {
+  "file": "stacks/istio-ingress-gateway.svg",
+  "kind": "stacks",
+  "name": "istio-ingress-gateway"
+ },
+ "https://static.easyenv.io/recipe/stack/java/java.svg": {
+  "file": "stacks/java.svg",
+  "kind": "stacks",
+  "name": "java"
+ },
+ "https://static.easyenv.io/recipe/stack/jenkins/jenkins.svg": {
+  "file": "stacks/jenkins.svg",
+  "kind": "stacks",
+  "name": "jenkins"
+ },
+ "https://static.easyenv.io/recipe/stack/k3s/k3s.svg": {
+  "file": "stacks/k3s.svg",
+  "kind": "stacks",
+  "name": "k3s"
+ },
+ "https://static.easyenv.io/recipe/stack/k8s_cluster/kubernetes.svg": {
+  "file": "stacks/kubernetes.svg",
+  "kind": "stacks",
+  "name": "k8s_cluster"
+ },
+ "https://static.easyenv.io/recipe/stack/k9s/k9s.svg": {
+  "file": "stacks/k9s.svg",
+  "kind": "stacks",
+  "name": "k9s"
+ },
+ "https://static.easyenv.io/recipe/stack/kind/kind.svg": {
+  "file": "stacks/kind.svg",
+  "kind": "stacks",
+  "name": "kind"
+ },
+ "https://static.easyenv.io/recipe/stack/kotlin/kotlin.svg": {
+  "file": "stacks/kotlin.svg",
+  "kind": "stacks",
+  "name": "kotlin"
+ },
+ "https://static.easyenv.io/recipe/stack/kubeadm_cluster/kubernetes.svg": {
+  "file": "stacks/kubernetes.svg",
+  "kind": "stacks",
+  "name": "kubeadm_cluster"
+ },
+ "https://static.easyenv.io/recipe/stack/kubernetes-gateway-api/kubernetes-gateway-api.svg": {
+  "file": "stacks/kubernetes-gateway-api.svg",
+  "kind": "stacks",
+  "name": "kubernetes-gateway-api"
+ },
+ "https://static.easyenv.io/recipe/stack/kustomize/kustomize.svg": {
+  "file": "stacks/kustomize.svg",
+  "kind": "stacks",
+  "name": "kustomize"
+ },
+ "https://static.easyenv.io/recipe/stack/kwok/kwok.svg": {
+  "file": "stacks/kwok.svg",
+  "kind": "stacks",
+  "name": "kwok"
+ },
+ "https://static.easyenv.io/recipe/stack/localstack/localstack.svg": {
+  "file": "stacks/localstack.svg",
+  "kind": "stacks",
+  "name": "localstack"
+ },
+ "https://static.easyenv.io/recipe/stack/longhorn/longhorn.svg": {
+  "file": "stacks/longhorn.svg",
+  "kind": "stacks",
+  "name": "longhorn"
+ },
+ "https://static.easyenv.io/recipe/stack/metabase/metabase.svg": {
+  "file": "stacks/metabase.svg",
+  "kind": "stacks",
+  "name": "metabase"
+ },
+ "https://static.easyenv.io/recipe/stack/minio/minio.svg": {
+  "file": "stacks/minio.svg",
+  "kind": "stacks",
+  "name": "minio"
+ },
+ "https://static.easyenv.io/recipe/stack/mongodb/mongodb.svg": {
+  "file": "stacks/mongodb.svg",
+  "kind": "stacks",
+  "name": "mongodb"
+ },
+ "https://static.easyenv.io/recipe/stack/mysql/mysql.svg": {
+  "file": "stacks/mysql.svg",
+  "kind": "stacks",
+  "name": "mysql"
+ },
+ "https://static.easyenv.io/recipe/stack/n8n/n8n.svg": {
+  "file": "stacks/n8n.svg",
+  "kind": "stacks",
+  "name": "n8n"
+ },
+ "https://static.easyenv.io/recipe/stack/nexus/nexus.svg": {
+  "file": "stacks/nexus.svg",
+  "kind": "stacks",
+  "name": "nexus"
+ },
+ "https://static.easyenv.io/recipe/stack/nginx/nginx.svg": {
+  "file": "stacks/nginx.svg",
+  "kind": "stacks",
+  "name": "nginx"
+ },
+ "https://static.easyenv.io/recipe/stack/nodejs/nodejs.svg": {
+  "file": "stacks/nodejs.svg",
+  "kind": "stacks",
+  "name": "nodejs"
+ },
+ "https://static.easyenv.io/recipe/stack/ollama/deepseek.svg": {
+  "file": "stacks/deepseek.svg",
+  "kind": "stacks",
+  "name": "ollama"
+ },
+ "https://static.easyenv.io/recipe/stack/openwebui/openwebui.svg": {
+  "file": "stacks/openwebui.svg",
+  "kind": "stacks",
+  "name": "openwebui"
+ },
+ "https://static.easyenv.io/recipe/stack/pgadmin/pgadmin.svg": {
+  "file": "stacks/pgadmin.svg",
+  "kind": "stacks",
+  "name": "pgadmin"
+ },
+ "https://static.easyenv.io/recipe/stack/pgdog/pgdog.png": {
+  "file": "stacks/pgdog.png",
+  "kind": "stacks",
+  "name": "pgdog"
+ },
+ "https://static.easyenv.io/recipe/stack/php/php.svg": {
+  "file": "stacks/php.svg",
+  "kind": "stacks",
+  "name": "php"
+ },
+ "https://static.easyenv.io/recipe/stack/podinfo/podinfo.png": {
+  "file": "stacks/podinfo.png",
+  "kind": "stacks",
+  "name": "podinfo"
+ },
+ "https://static.easyenv.io/recipe/stack/podman/podman.svg": {
+  "file": "stacks/podman.svg",
+  "kind": "stacks",
+  "name": "podman"
+ },
+ "https://static.easyenv.io/recipe/stack/portainer/portainer.svg": {
+  "file": "stacks/portainer.svg",
+  "kind": "stacks",
+  "name": "portainer"
+ },
+ "https://static.easyenv.io/recipe/stack/postgresql/postgresql.svg": {
+  "file": "stacks/postgresql.svg",
+  "kind": "stacks",
+  "name": "postgresql"
+ },
+ "https://static.easyenv.io/recipe/stack/postgresql_cluster/postgresql.svg": {
+  "file": "stacks/postgresql.svg",
+  "kind": "stacks",
+  "name": "postgresql_cluster"
+ },
+ "https://static.easyenv.io/recipe/stack/prometheus-grafana/prometheus-grafana.svg": {
+  "file": "stacks/prometheus-grafana.svg",
+  "kind": "stacks",
+  "name": "prometheus-grafana"
+ },
+ "https://static.easyenv.io/recipe/stack/prometheus/prometheus.svg": {
+  "file": "stacks/prometheus.svg",
+  "kind": "stacks",
+  "name": "prometheus"
+ },
+ "https://static.easyenv.io/recipe/stack/proxmox/proxmox.svg": {
+  "file": "stacks/proxmox.svg",
+  "kind": "stacks",
+  "name": "proxmox"
+ },
+ "https://static.easyenv.io/recipe/stack/puppet_agent/puppet.svg": {
+  "file": "stacks/puppet.svg",
+  "kind": "stacks",
+  "name": "puppet_agent"
+ },
+ "https://static.easyenv.io/recipe/stack/puppet_server/puppet.svg": {
+  "file": "stacks/puppet.svg",
+  "kind": "stacks",
+  "name": "puppet_server"
+ },
+ "https://static.easyenv.io/recipe/stack/pydev_jupyter/pydev_jupyter.svg": {
+  "file": "stacks/pydev_jupyter.svg",
+  "kind": "stacks",
+  "name": "pydev_jupyter"
+ },
+ "https://static.easyenv.io/recipe/stack/python/python.svg": {
+  "file": "stacks/python.svg",
+  "kind": "stacks",
+  "name": "python"
+ },
+ "https://static.easyenv.io/recipe/stack/redis/redis.svg": {
+  "file": "stacks/redis.svg",
+  "kind": "stacks",
+  "name": "redis"
+ },
+ "https://static.easyenv.io/recipe/stack/ruby/ruby.svg": {
+  "file": "stacks/ruby.svg",
+  "kind": "stacks",
+  "name": "ruby"
+ },
+ "https://static.easyenv.io/recipe/stack/rust/rust.svg": {
+  "file": "stacks/rust.svg",
+  "kind": "stacks",
+  "name": "rust"
+ },
+ "https://static.easyenv.io/recipe/stack/stackport/stackport.svg": {
+  "file": "stacks/stackport.svg",
+  "kind": "stacks",
+  "name": "stackport"
+ },
+ "https://static.easyenv.io/recipe/stack/terraform/terraform.svg": {
+  "file": "stacks/terraform.svg",
+  "kind": "stacks",
+  "name": "terraform"
+ },
+ "https://static.easyenv.io/recipe/stack/traefik/traefik.svg": {
+  "file": "stacks/traefik.svg",
+  "kind": "stacks",
+  "name": "traefik"
+ },
+ "https://static.easyenv.io/recipe/stack/typescript/typescript.svg": {
+  "file": "stacks/typescript.svg",
+  "kind": "stacks",
+  "name": "typescript"
+ },
+ "https://static.easyenv.io/recipe/stack/vscode/vscode.svg": {
+  "file": "stacks/vscode.svg",
+  "kind": "stacks",
+  "name": "vscode"
+ },
+ "https://static.easyenv.io/recipe/stack/wordpress/wordpress.svg": {
+  "file": "stacks/wordpress.svg",
+  "kind": "stacks",
+  "name": "wordpress"
+ },
+ "https://static.easyenv.io/recipe/stack/zsh/zsh.svg": {
+  "file": "stacks/zsh.svg",
+  "kind": "stacks",
+  "name": "zsh"
+ }
+}

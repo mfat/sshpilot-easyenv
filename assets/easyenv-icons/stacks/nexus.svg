@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="33.327011mm"
+   height="38.050438mm"
+   version="1.1"
+   viewBox="0 0 33.327011 38.050438"
+   id="svg37"
+   sodipodi:docname="Logo_of_Sonatype_Nexus_Repository.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview37"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.6349248"
+     inkscape:cx="495.27031"
+     inkscape:cy="79.508911"
+     inkscape:window-width="5120"
+     inkscape:window-height="1351"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g37" />
+  <defs
+     id="defs18">
+    <clipPath
+       id="clipPath109">
+      <path
+         transform="translate(-64.823,-525.48)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path1" />
+    </clipPath>
+    <clipPath
+       id="clipPath111">
+      <path
+         transform="translate(-45.695,-542.28)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path2" />
+    </clipPath>
+    <clipPath
+       id="clipPath113">
+      <path
+         transform="translate(-65.139,-552.46)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path3" />
+    </clipPath>
+    <clipPath
+       id="clipPath115">
+      <path
+         transform="translate(-95.861,-532.61)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path4" />
+    </clipPath>
+    <clipPath
+       id="clipPath117">
+      <path
+         transform="translate(-101.31,-531.87)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path5" />
+    </clipPath>
+    <clipPath
+       id="clipPath119">
+      <path
+         transform="translate(-115.43,-529.82)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path6" />
+    </clipPath>
+    <clipPath
+       id="clipPath121">
+      <path
+         transform="translate(-129.3,-527.02)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path7" />
+    </clipPath>
+    <clipPath
+       id="clipPath123">
+      <path
+         transform="translate(-133.77,-528.47)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path8" />
+    </clipPath>
+    <clipPath
+       id="clipPath125">
+      <path
+         transform="translate(-148.6,-536.61)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path9" />
+    </clipPath>
+    <clipPath
+       id="clipPath127">
+      <path
+         transform="translate(-156.93,-531.87)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path10" />
+    </clipPath>
+    <clipPath
+       id="clipPath129">
+      <path
+         transform="translate(-172.57,-535.04)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path11" />
+    </clipPath>
+    <clipPath
+       id="clipPath131">
+      <path
+         transform="translate(-188.14,-531.07)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path12" />
+    </clipPath>
+    <clipPath
+       id="clipPath133">
+      <path
+         transform="translate(-192.03,-528.47)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path13" />
+    </clipPath>
+    <clipPath
+       id="clipPath135">
+      <path
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path14" />
+    </clipPath>
+    <clipPath
+       id="clipPath137">
+      <path
+         transform="translate(-206.7,-527.96)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path15" />
+    </clipPath>
+    <clipPath
+       id="clipPath139">
+      <path
+         transform="translate(-220.31,-531.07)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path16" />
+    </clipPath>
+    <clipPath
+       id="clipPath141">
+      <path
+         transform="translate(-223.72,-536.61)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path17" />
+    </clipPath>
+    <clipPath
+       id="clipPath143">
+      <path
+         transform="translate(-232.64,-522.83)"
+         d="m 45.695,510.22 h 196.01 v 42.25 H 45.695 Z"
+         id="path18" />
+    </clipPath>
+  </defs>
+  <g
+     transform="translate(-17.198,-125.14697)"
+     id="g37">
+    <path
+       transform="matrix(0.90073,0,0,-0.90073,34.427,149.46)"
+       d="m 0,0 v 7.432 c 0.489,0.721 1.793,1.28 2.771,1.28 0.348,0 0.604,-0.024 0.814,-0.07 v 2.887 C 2.188,11.529 0.816,10.714 0,9.736 v 1.512 H -2.953 V 0 Z"
+       clip-path="url(#clipPath109)"
+       fill="#29b473"
+       id="path19" />
+    <path
+       transform="matrix(0.90073,0,0,-0.90073,17.198,134.32)"
+       d="M 0,0 V -21.377 L 18.502,-32.066 37,-21.377 v 20.263 l -4.541,-2.624 v -15.014 l -13.957,-8.066 -13.959,8.066 v 16.128 l 13.084,7.56 v 5.248 z"
+       clip-path="url(#clipPath111)"
+       fill="#1b1f2a"
+       id="path20" />
+    <path
+       transform="matrix(0.90073,0,0,-0.90073,34.711,125.15)"
+       d="m 0,0 v -5.245 l 12.284,-7.106 4.542,2.623 z"
+       clip-path="url(#clipPath113)"
+       fill="#29b473"
+       id="path21" />
+  </g>
+</svg>

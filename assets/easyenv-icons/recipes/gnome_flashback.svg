@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>GNOME</title>
+  <g fill="#4a86cf">
+    <ellipse cx="34" cy="40" rx="14" ry="17" transform="rotate(12 34 40)"/>
+    <ellipse cx="18" cy="20" rx="4.5" ry="6.5" transform="rotate(-20 18 20)"/>
+    <ellipse cx="27" cy="12" rx="4" ry="6" transform="rotate(-8 27 12)"/>
+    <ellipse cx="37" cy="9" rx="3.6" ry="5.4" transform="rotate(4 37 9)"/>
+    <ellipse cx="46" cy="12" rx="3.2" ry="4.8" transform="rotate(16 46 12)"/>
+  </g>
+</svg>
