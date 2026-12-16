@@ -538,7 +538,7 @@ def test_a_host_with_rail_views_gets_a_view_not_a_page(env, monkeypatch):
 
 def test_an_older_host_gets_the_page(env):
     _p, ctx = env
-    assert ctx.page_args[:2] == ("workspaces", "EasyEnv Workspaces")
+    assert ctx.page_args[:2] == ("workspaces", "EasyEnv Labs")
 
 
 def test_a_refresh_lists_running_machines_and_groups_them(env):

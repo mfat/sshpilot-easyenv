@@ -722,7 +722,7 @@ class NewWorkspaceDialog(_MachineForm):
 
         self.prefs = Adw.PreferencesPage()
         chosen = Adw.PreferencesGroup()
-        self.chosen_row = Adw.ActionRow(title="Blank")
+        self.chosen_row = Adw.ActionRow(title="Template")
         self.chosen_row.add_css_class("property")
         self.chosen_logo = Gtk.Box()
         self.chosen_logo.set_valign(Gtk.Align.CENTER)
@@ -846,12 +846,11 @@ class NewWorkspaceDialog(_MachineForm):
         child = self.chosen_logo.get_first_child()
         if child is not None:
             self.chosen_logo.remove(child)
+        # The title stays "Template"; changed() writes the choice under it.
         if t is None:
             self.chosen_logo.append(Gtk.Image.new_from_icon_name("list-add-symbolic"))
-            self.chosen_row.set_title("Blank")
         else:
             self.chosen_logo.append(_logo_strip(self.page, t["logos"], 22, 1))
-            self.chosen_row.set_title(GLib.markup_escape_text(t["title"]))
 
     def _template_still_applies(self):
         """The machines are still the template's recipes, in its order; the
@@ -905,11 +904,11 @@ class NewWorkspaceDialog(_MachineForm):
         self.about.set_description(self._hours_note)
         t = self.template
         if t is None:
-            sub = "Template  ·  machines of your choosing"
+            sub = "Blank  ·  machines of your choosing"
         elif self._template_still_applies():
-            sub = f"Template  ·  {model.template_summary(t)}"
+            sub = f"{t['title']}  ·  {model.template_summary(t)}"
         else:
-            sub = "Template  ·  changed, so it is created as a plain lab"
+            sub = f"{t['title']}  ·  changed, so it is created as a plain lab"
         self.chosen_row.set_subtitle(GLib.markup_escape_text(sub))
 
     def _create(self):
