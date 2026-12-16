@@ -71,6 +71,17 @@ progressbar.ee-timebar.ee-low > trough > progress { background-color: #e8743b; }
 .ee-mono .subtitle { font-family: monospace; }
 .ee-chip { border-radius: 8px; padding: 3px 8px 3px 4px;
            border: 1px solid alpha(currentColor, 0.12); }
+.ee-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; }
+.ee-machines { border-radius: 12px; background-color: alpha(currentColor, 0.045); }
+.ee-machine { border-radius: 10px; background-color: @card_bg_color;
+              border: 1px solid alpha(currentColor, 0.09); }
+.ee-host { font-family: monospace; font-size: 12px; border-radius: 6px; padding: 2px 7px;
+           border: 1px solid alpha(currentColor, 0.14); }
+.ee-spec { font-size: 12px; border-radius: 6px; padding: 2px 7px;
+           background-color: alpha(currentColor, 0.07); }
+.ee-command { border-radius: 8px; background-color: alpha(currentColor, 0.045);
+              border: 1px solid alpha(currentColor, 0.1); }
+.ee-command label { font-family: monospace; }
 .ee-step { min-width: 24px; min-height: 24px; border-radius: 99px; font-weight: 700;
            font-size: 12px; background-color: alpha(currentColor, 0.1); }
 button.ee-wide { min-height: 40px; font-weight: 700; }
@@ -132,6 +143,9 @@ def _install_css():
         provider.load_from_data(CSS.encode("utf-8"))
     Gtk.StyleContext.add_provider_for_display(
         display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    # The plugin's own symbolic icons (ee-workspace, ee-machine), recoloured
+    # with the theme like any other.
+    Gtk.IconTheme.get_for_display(display).add_search_path(os.path.dirname(COLOR_ICON))
     _css_done = True
 
 

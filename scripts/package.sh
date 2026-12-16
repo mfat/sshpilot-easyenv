@@ -23,6 +23,8 @@ files=(
   cli_config.py
   logos.py
   icons/easyenv-color.svg
+  icons/ee-workspace-symbolic.svg
+  icons/ee-machine-symbolic.svg
   README.md
   LICENSE
 )
