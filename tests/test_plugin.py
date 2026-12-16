@@ -51,7 +51,8 @@ class FakeClient:
 
     def me(self):
         self._call("me")
-        return {"email": "me@example.com", "personal_account": {"uuid": "acct"}}
+        return {"email": "me@example.com", "personal_account": {"uuid": "acct"},
+                "first_name": "Mehdi", "last_name": "mFat"}
 
     def accounts(self):
         self._call("accounts")
@@ -257,7 +258,7 @@ def test_refresh_shows_the_account_and_fetches_details_only_for_live_workspaces(
     assert [(w["uuid"], w["state"]) for w in state["workspaces"]] == [
         ("ws1", "running"), ("old", "ended")]
     assert state["workspaces"][0]["machines"][0]["password"] == "pw"
-    assert [c[0] for c in FakeClient.calls] == ["accounts", "workspaces", "workspace", "ssh_keys"]
+    assert [c[0] for c in FakeClient.calls] == ["accounts", "workspaces", "workspace", "me", "ssh_keys"]
     # Listed with the saved account.
     assert FakeClient.calls[1][2] == "acct"
 
@@ -742,3 +743,15 @@ def test_an_sshpilot_without_split_views_opens_a_tab_each(env):
     FakeClient.details = {"ws1": _two_machine_lab()}
     p.ssh_lab(plugin_mod.model.workspace_view(_two_machine_lab()))
     assert ctx.opened == ["dev-web", "dev-db"]
+
+
+def test_the_account_button_shows_the_persons_name_for_a_personal_account(env):
+    p, _ctx = env
+    sign_in_file()
+    FakeClient.accounts_answer = [dict(ACCOUNT, type="personal", has_set_title=False)]
+    p.refresh()
+    assert p.page.state["account"]["title"] == "Mehdi mFat"
+    assert p.page.state["account"]["email"] == "me@example.com"
+    calls = len([c for c in FakeClient.calls if c[0] == "me"])
+    p.refresh()
+    assert len([c for c in FakeClient.calls if c[0] == "me"]) == calls   # fetched once

@@ -529,3 +529,24 @@ def test_a_new_machine_is_named_after_its_recipe_and_numbered_on_a_clash():
                     "stacks": [{"stack_recipe": "python", "vars": {"version": "3.13"}}]}
     assert model.box_body(spec, ["Ubuntu 24.04", "Ubuntu 24.04 2"], 2)["title"] == "Ubuntu 24.04 3"
     assert model.box_body(spec, [], 0)["title"] == "Ubuntu 24.04"
+
+
+def test_an_untitled_personal_account_shows_the_persons_name():
+    profile = {"email": "me@example.com", "first_name": "Mehdi", "last_name": "mFat"}
+    personal = dict(account(total_seconds=HOUR), type="personal", has_set_title=False)
+    v = model.account_view(personal, profile)
+    assert (v["title"], v["initials"], v["email"]) == ("Mehdi mFat", "MM", "me@example.com")
+
+
+def test_a_named_or_team_account_keeps_its_title():
+    profile = {"email": "me@example.com", "first_name": "Mehdi", "last_name": "mFat"}
+    titled = dict(account(total_seconds=HOUR), type="personal", has_set_title=True, title="My lab")
+    team = dict(account(total_seconds=HOUR), type="team", title="Acme")
+    assert model.account_view(titled, profile)["title"] == "My lab"
+    assert model.account_view(team, profile)["title"] == "Acme"
+    assert model.account_view(team, profile)["initials"] == "AC"
+
+
+def test_without_a_profile_name_the_email_stays():
+    personal = dict(account(total_seconds=HOUR), type="personal", has_set_title=False)
+    assert model.account_view(personal, {"email": "me@example.com"})["title"] == "me@example.com"
