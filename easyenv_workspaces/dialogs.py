@@ -1,4 +1,4 @@
-"""The two dialogs: New workspace, and a workspace's details.
+"""The dialogs: New workspace, a workspace's details, and EasyEnv's settings.
 
 Widgets only, like page.py; the plugin does the fetching. Logos come through
 the page's cache (``page.logo_chip`` and ``page.set_logo``).
@@ -577,6 +577,7 @@ class NewWorkspaceDialog:
         self.name_row.connect("changed", lambda _r: self.changed())
         self.duration_row = Adw.ComboRow(title="Stops after")
         self.duration_row.set_model(Gtk.StringList.new([d[0] for d in model.DURATIONS]))
+        self.duration_row.set_selected(model.duration_index(page.plugin.default_duration()))
         about.add(self.name_row)
         about.add(self.duration_row)
         self.about = about
@@ -793,9 +794,9 @@ class DetailsPane:
     """What a workspace is made of: each machine's recipe, size and stacks.
 
     ``widget`` goes in a dialog (the page) or in the content area beside the
-    sidebar's list (the rail view), which also shows the workspace's state
-    and actions on top. ``on_ssh`` runs before a machine is opened, e.g. to
-    close the dialog."""
+    sidebar's list (the rail view), which also shows the workspace's state,
+    its time left and its actions on top. ``on_ssh`` runs before a machine is
+    opened, e.g. to close the dialog."""
 
     def __init__(self, page, view, on_ssh=None, header=True):
         self.page = page
@@ -808,38 +809,7 @@ class DetailsPane:
         summary = Adw.PreferencesGroup()
         now = datetime.now(timezone.utc)
         if header:
-            top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            title = Gtk.Label(label=view["title"], xalign=0)
-            title.add_css_class("title-2")
-            title.set_ellipsize(Pango.EllipsizeMode.END)
-            title.set_selectable(True)
-            top.append(title)
-            line = Gtk.Box(spacing=8)
-            badge = Gtk.Box(spacing=6)
-            badge.add_css_class("ee-badge")
-            badge.add_css_class(view["style"])
-            badge.set_valign(Gtk.Align.CENTER)
-            badge.append(Gtk.Label(label=view["label"]))
-            line.append(badge)
-            when = Gtk.Label(label=model.time_text(view, now), xalign=0)
-            when.add_css_class("dim-label")
-            when.set_valign(Gtk.Align.CENTER)
-            line.append(when)
-            page._timers.append((when, view))
-            spacer = Gtk.Box()
-            spacer.set_hexpand(True)
-            line.append(spacer)
-            if view["uuid"] in page._busy:
-                line.append(_spinner())
-            else:
-                page._add_actions(line, view)
-            line.append(page._card_menu(view))
-            top.append(line)
-            sub = Gtk.Label(label=model.subtitle(view, now), xalign=0, wrap=True)
-            sub.add_css_class("dim-label")
-            sub.add_css_class("caption")
-            top.append(sub)
-            summary.add(top)
+            summary.add(self._header(view, now))
         else:
             parts = [view["label"], model.time_text(view, now), model.subtitle(view, now)]
             summary.set_description("  ·  ".join(p for p in parts if p))
@@ -850,6 +820,58 @@ class DetailsPane:
         row.add_suffix(_spinner())
         self.loading.add(row)
         self.prefs.add(self.loading)
+
+    def _header(self, view, now):
+        """Title; status, time left and when it stops, the actions; the bar
+        of time left; who made it and when."""
+        page = self.page
+        top = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        title = Gtk.Label(label=view["title"], xalign=0)
+        title.add_css_class("title-2")
+        title.set_ellipsize(Pango.EllipsizeMode.END)
+        title.set_selectable(True)
+        top.append(title)
+
+        line = Gtk.Box(spacing=8)
+        badge = Gtk.Box(spacing=6)
+        badge.add_css_class("ee-badge")
+        badge.add_css_class(view["style"])
+        badge.set_valign(Gtk.Align.CENTER)
+        badge.append(Gtk.Label(label=view["label"]))
+        line.append(badge)
+        when = Gtk.Label(label=model.time_text(view, now), xalign=0)
+        when.set_valign(Gtk.Align.CENTER)
+        line.append(when)
+        page._timers.append((when, view))
+        stops = model.ends_at(view, now)
+        if stops is not None:
+            at = Gtk.Label(label=f"·  stops by itself at {stops.astimezone():%H:%M}", xalign=0)
+            at.add_css_class("dim-label")
+            at.set_valign(Gtk.Align.CENTER)
+            line.append(at)
+        spacer = Gtk.Box()
+        spacer.set_hexpand(True)
+        line.append(spacer)
+        if view["uuid"] in page._busy:
+            line.append(_spinner())
+        else:
+            page._pane_actions(line, view)
+        line.append(page._card_menu(view, stop=False))
+        top.append(line)
+
+        fraction = model.time_fraction(view, now)
+        if fraction is not None:
+            bar = Gtk.ProgressBar(fraction=fraction)
+            bar.add_css_class("ee-timebar")
+            if fraction < 0.25:
+                bar.add_css_class("ee-low")
+            top.append(bar)
+
+        sub = Gtk.Label(label=model.subtitle(view, now), xalign=0, wrap=True)
+        sub.add_css_class("dim-label")
+        sub.add_css_class("caption")
+        top.append(sub)
+        return top
 
     def load(self):
         self.page.plugin.details(self.view, self._loaded)
@@ -864,27 +886,23 @@ class DetailsPane:
             self.prefs.add(group)
             return
         running = fresh["state"] == model.RUNNING
+        names = connections.nicknames(fresh["title"], fresh["machines"])
+        listed = running and self.page.plugin.connections_mode() == connections.ALL_RUNNING
         for m in fresh["machines"]:
-            self.prefs.add(self._machine(fresh, m, running))
+            self.prefs.add(self._machine(fresh, m, running, names.get(m["uuid"]) if listed else None))
 
-    def _machine(self, fresh, m, running):
+    def _machine(self, fresh, m, running, nickname=None):
         group = Adw.PreferencesGroup(title=m["title"])
-        if running and m["state"] == model.RUNNING:
-            buttons = Gtk.Box(spacing=6)
-            copy = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
-            copy.add_css_class("flat")
-            copy.set_tooltip_text("Copy ssh command")
-            copy.set_valign(Gtk.Align.CENTER)
-            copy.connect("clicked", lambda _b: self.page.copy_command(m))
-            buttons.append(copy)
-
+        up = running and m["state"] == model.RUNNING
+        if up:
             def ssh():
                 if self.on_ssh is not None:
                     self.on_ssh()
                 self.page.plugin.ssh(fresh, m)
 
-            buttons.append(_suffix_button("SSH", ssh, "suggested-action"))
-            group.set_header_suffix(buttons)
+            button = _suffix_button("SSH", ssh, "suggested-action")
+            button.set_tooltip_text(f"Open a terminal on {m['title']}")
+            group.set_header_suffix(button)
         else:
             group.set_description(model.LABELS[m["state"]])
 
@@ -893,26 +911,59 @@ class DetailsPane:
         recipe.add_prefix(self.page.logo_chip(m["logo"], m["recipe"], 24))
         group.add(recipe)
 
-        host = Adw.ActionRow(title=f"{m['user']}@{connections.host(m['uuid'])}")
-        host.set_subtitle("Through ssh.easyenv.io with your profile's SSH key")
-        host.add_css_class("property")
-        host.add_prefix(Gtk.Image.new_from_icon_name("utilities-terminal-symbolic"))
-        group.add(host)
+        # The command itself, as the dashboard gives it: what someone pastes
+        # into a terminal of their own.
+        command = Adw.ActionRow(title="Command",
+                                subtitle=connections.ssh_command_line(m["uuid"], m["user"]))
+        command.add_css_class("property")
+        command.add_css_class("ee-mono")
+        command.set_subtitle_selectable(True)
+        command.add_prefix(Gtk.Image.new_from_icon_name("utilities-terminal-symbolic"))
+        copy = Gtk.Button.new_from_icon_name("edit-copy-symbolic")
+        copy.add_css_class("flat")
+        copy.set_tooltip_text("Copy ssh command")
+        copy.set_valign(Gtk.Align.CENTER)
+        copy.connect("clicked", lambda _b: self.page.copy_command(m))
+        command.add_suffix(copy)
+        group.add(command)
 
+        if up and nickname:
+            listed = Adw.ActionRow(title="In Connections",
+                                   subtitle=f"{connections.GROUP} group, as {nickname}")
+            listed.add_prefix(Gtk.Image.new_from_icon_name("network-server-symbolic"))
+            group.add(listed)
+
+        stacks = Adw.ActionRow(title="Stacks")
+        stacks.add_prefix(Gtk.Image.new_from_icon_name("view-grid-symbolic"))
         if m["stacks"]:
+            chips = Gtk.FlowBox()
+            chips.set_selection_mode(Gtk.SelectionMode.NONE)
+            chips.set_max_children_per_line(6)
+            chips.set_column_spacing(6)
+            chips.set_row_spacing(6)
+            chips.set_valign(Gtk.Align.CENTER)
+            chips.set_margin_top(8)
+            chips.set_margin_bottom(8)
             for s in m["stacks"]:
-                row = Adw.ActionRow(title=s["title"])
-                if s["version"]:
-                    row.set_subtitle(f"Version {s['version']}")
-                chip = self.page.logo_chip(s["logo"], s["title"], 20)
-                chip.add_css_class("ee-stack")
-                row.add_prefix(chip)
-                group.add(row)
+                chips.append(self._stack_chip(s))
+            stacks.add_suffix(chips)
         else:
-            row = Adw.ActionRow(title="No stacks", subtitle="Only what the recipe brings")
-            row.add_prefix(Gtk.Image.new_from_icon_name("view-grid-symbolic"))
-            group.add(row)
+            stacks.set_subtitle("None, only what the recipe brings")
+        group.add(stacks)
         return group
+
+    def _stack_chip(self, s):
+        chip = Gtk.Box(spacing=6)
+        chip.add_css_class("ee-chip")
+        logo = self.page.logo_chip(s["logo"], s["title"], 16)
+        logo.add_css_class("ee-stack")
+        chip.append(logo)
+        chip.append(Gtk.Label(label=s["title"]))
+        if s["version"]:
+            version = Gtk.Label(label=str(s["version"]))
+            version.add_css_class("dim-label")
+            chip.append(version)
+        return chip
 
 
 class DetailsDialog:
@@ -931,3 +982,50 @@ class DetailsDialog:
     def present(self):
         self.dialog.present(self.page.root)
         self.pane.load()
+
+
+class SettingsDialog:
+    """EasyEnv's own settings, behind the gear beside Refresh: which machines
+    are listed in Connections, and how long a new workspace runs."""
+
+    def __init__(self, page):
+        self.page = page
+        plugin = page.plugin
+        self.dialog = Adw.PreferencesDialog(title="EasyEnv Settings")
+        prefs = Adw.PreferencesPage()
+
+        shown = Adw.PreferencesGroup(title="Show in Connections")
+        mode = plugin.connections_mode()
+        first = None
+        for value, title, subtitle in (
+                (connections.ALL_RUNNING, "All running machines",
+                 "Listed in the EasyEnv group while their workspace runs"),
+                (connections.NONE, "None",
+                 "Machines open from here without being saved")):
+            check = Gtk.CheckButton(active=(mode == value))
+            check.set_valign(Gtk.Align.CENTER)
+            if first is None:
+                first = check
+            else:
+                check.set_group(first)
+            check.connect("toggled",
+                          lambda b, v=value: b.get_active() and plugin.set_connections_mode(v))
+            row = Adw.ActionRow(title=title, subtitle=subtitle)
+            row.add_prefix(check)
+            row.set_activatable_widget(check)
+            shown.add(row)
+        prefs.add(shown)
+
+        new = Adw.PreferencesGroup(title="New workspaces")
+        duration = Adw.ComboRow(title="Stop after")
+        duration.set_model(Gtk.StringList.new([d[0] for d in model.DURATIONS]))
+        duration.set_selected(model.duration_index(plugin.default_duration()))
+        duration.connect("notify::selected", lambda row, _p: plugin.set_default_duration(
+            model.DURATIONS[max(0, row.get_selected())][0]))
+        new.add(duration)
+        prefs.add(new)
+
+        self.dialog.add(prefs)
+
+    def present(self):
+        self.dialog.present(self.page.root)
