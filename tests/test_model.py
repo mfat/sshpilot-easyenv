@@ -72,7 +72,7 @@ def test_the_personal_account_is_picked_unless_one_was_chosen():
 
 def test_account_view_carries_what_the_header_shows():
     v = model.account_view(account(total_seconds=HOUR))
-    assert (v["title"], v["plan"], v["initials"]) == ("me@example.com", "pro", "ME")
+    assert (v["title"], v["plan"], v["photo"]) == ("me@example.com", "pro", "")
 
 
 # --- workspaces ------------------------------------------------------------
@@ -535,7 +535,7 @@ def test_an_untitled_personal_account_shows_the_persons_name():
     profile = {"email": "me@example.com", "first_name": "Mehdi", "last_name": "mFat"}
     personal = dict(account(total_seconds=HOUR), type="personal", has_set_title=False)
     v = model.account_view(personal, profile)
-    assert (v["title"], v["initials"], v["email"]) == ("Mehdi mFat", "MM", "me@example.com")
+    assert (v["title"], v["email"]) == ("Mehdi mFat", "me@example.com")
 
 
 def test_a_named_or_team_account_keeps_its_title():
@@ -544,7 +544,7 @@ def test_a_named_or_team_account_keeps_its_title():
     team = dict(account(total_seconds=HOUR), type="team", title="Acme")
     assert model.account_view(titled, profile)["title"] == "My lab"
     assert model.account_view(team, profile)["title"] == "Acme"
-    assert model.account_view(team, profile)["initials"] == "AC"
+    assert model.account_view(dict(team, photo_url="https://x/p.png"), profile)["photo"] == "https://x/p.png"
 
 
 def test_without_a_profile_name_the_email_stays():
