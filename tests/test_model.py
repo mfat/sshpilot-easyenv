@@ -444,3 +444,30 @@ def test_the_filter_shows_active_ended_or_all_and_counts_each():
 
 def test_the_upgrade_link_is_the_dashboards_plans_page():
     assert model.upgrade_url({}) == "https://dashboard.easyenv.io/dashboard/upgrade-account"
+
+
+# --- the overview's sections, the time bar, the default length --------------
+
+def test_the_overview_groups_running_waiting_and_failed_and_skips_empty_ones():
+    views = model.visible([model.workspace_view(w, now=NOW) for w in (
+        ws("f", "failed"), ws("n", "not_started"), ws("s", "in_progress"), ws("r", "active"))])
+    assert [(t, [v["uuid"] for v in vs]) for t, vs in model.groups(views)] == [
+        ("Running", ["r"]), ("Not running", ["s", "n"]), ("Failed", ["f"])]
+    assert model.groups([]) == []
+
+
+def test_the_time_bar_and_the_stop_time_follow_the_time_left():
+    start = (NOW - timedelta(hours=1)).isoformat()
+    v = model.workspace_view(ws("a", "active", start_time=start, duration=4,
+                                duration_unit="hours"), fetched_at=NOW)
+    assert model.time_fraction(v, NOW) == 0.75
+    assert model.ends_at(v, NOW) == NOW + timedelta(hours=3)
+    waiting = model.workspace_view(ws("b", "not_started"), fetched_at=NOW)
+    assert model.time_fraction(waiting, NOW) is None
+    assert model.ends_at(waiting, NOW) is None
+
+
+def test_a_saved_stop_after_choice_is_found_or_falls_back_to_the_first():
+    assert model.duration_index("4 hours") == 2
+    assert model.duration_index("a fortnight") == 0
+    assert model.duration_index(None) == 0
