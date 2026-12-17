@@ -556,7 +556,7 @@ def test_a_sidebar_row_says_what_is_happening_when_there_is_no_time_left():
     starting = model.workspace_view(ws("s", "in_progress"), NOW, NOW)
     assert model.row_caption(starting, NOW) == "Starting up"
     starting["progress"] = 0.4
-    assert model.row_caption(starting, NOW) == "Starting up · 40%"
+    assert model.row_caption(starting, NOW) == "Starting up"
     waiting = model.workspace_view(ws("n", "not_started"), NOW, NOW)
     assert model.row_caption(waiting, NOW) == "Not started"
     running = model.workspace_view(ws("r", "active", remaining_time=3600 * 1000), NOW, NOW)
