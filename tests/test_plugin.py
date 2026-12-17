@@ -285,9 +285,15 @@ def test_a_failed_refresh_says_why_and_the_next_one_still_runs(env):
     sign_in_file()
     FakeClient.fail = {"workspaces": ApiError("could not reach EasyEnv: timeout")}
     p.refresh()
-    assert ("status", "Could not refresh: could not reach EasyEnv: timeout") in p.page.events
+    # Nothing fetched yet: the reason goes where the labs would be.
+    assert p.page.state["unreachable"] == "Timeout."
     FakeClient.fail = {}
     p.refresh()
+    assert p.page.state["account"]["uuid"] == "acct" and "unreachable" not in p.page.state
+    # Once something was shown, a failed refresh keeps it and says why.
+    FakeClient.fail = {"workspaces": ApiError("could not reach EasyEnv: timeout")}
+    p.refresh()
+    assert ("status", "Could not refresh: could not reach EasyEnv: timeout") in p.page.events
     assert p.page.state["account"]["uuid"] == "acct"
 
 
